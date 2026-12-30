@@ -1,3 +1,22 @@
+# Current V8 verification — 30 December 2026
+
+**Version:** `0.8.0-connect-preview`  
+**Verified commit:** [`78ed86f`](https://github.com/magnolp56-ctrl/Nox-Opensource/commit/78ed86fc4a1e08ed9a6c8a53b77e9b8e27d5b09a)
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Windows Release x64 build | Passed (0 errors, 49 warnings) | [Windows CI](https://github.com/magnolp56-ctrl/Nox-Opensource/actions/runs/52740978838) |
+| Unit tests | 86 passed | Same CI run |
+| Integration tests | 22 passed | Same CI run |
+| Existing safety and secret scan | Passed | Same CI run (not a comprehensive security audit) |
+| Portable ZIP build, required files, checksum and archive extraction | Passed | [Packaging CI](https://github.com/magnolp56-ctrl/Nox-Opensource/actions/runs/52740978864) |
+| Fresh Windows profile launch from packaged ZIP, recovery and UI smoke tests | Pending | Manual testing required |
+| Signed installer and automatic updates | Not implemented / verified | Preview remains unsigned |
+
+The checks above apply to the specified commit only. Subsequent commits require a new CI run. Passing tests do not establish that all workflows are bug-free. Historical reports below describe earlier versions.
+
+---
+
 # Nox V7.0 · Testergebnisse für `0.7.0-evolution`
 
 Am 26. Dezember 2026 wurden alle 17 Projekte mit .NET SDK `11.0.101` für x64 neu gebaut. Das [Build-Dokument](BUILD.md) enthält die Befehle.

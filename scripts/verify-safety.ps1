@@ -46,19 +46,33 @@ $files = Get-ChildItem -Path $root -Recurse -File | Where-Object {
     $rel -notmatch '^(bin|obj|\.vs|\.git|builds|publish|nox)\\|\\(bin|obj|packages|node_modules|TestResults)\\' -and
     $_.Extension -in '.cs','.xaml','.json','.md','.ps1','.csproj','.props','.yml','.yaml'
 }
+# Exact, intentionally fake fixtures only. A matching prefix is not an exemption.
+$fixtureAllowlist = @{
+    'tests\unit\Nox.UnitTests\SecurityTests.cs' = @('sk-1234567890abcdefghijklmnop')
+    'tests\unit\Nox.UnitTests\OpenSourceHardeningTests.cs' = @(
+        'ghp_1234567890abcdefghijklmnop',
+        'AKIA1234567890ABCDEF',
+        'xoxb-1234567890-abcdef'
+    )
+}
 $hits = @()
 foreach ($f in $files) {
-    $content = Get-Content $f.FullName -Raw -ErrorAction SilentlyContinue
+    $relative = $f.FullName.Substring($root.Length + 1)
+    if ($relative -eq 'scripts\verify-safety.ps1') { continue }
+    $content = Get-Content -LiteralPath $f.FullName -Raw -ErrorAction Stop
     if (-not $content) { continue }
-    foreach ($p in $patterns) {
-        if ($content -match $p) {
-            # Bewusste Test-Dummy-Zeilen ausnehmen
-            if ($f.Name -in @('SecurityTests.cs', 'OpenSourceHardeningTests.cs') -and
-                ($Matches[0] -like 'sk-123456*' -or $Matches[0] -like 'ghp_1234*' -or $Matches[0] -like 'AKIA1234*' -or $Matches[0] -like 'xoxb-1234*' -or $Matches[0] -like '-----BEGIN*')) {
-                continue
-            }
-            if ($f.Name -eq 'verify-safety.ps1') { continue }
-            $hits += "$($f.FullName.Substring($root.Length + 1)): $p -> $($Matches[0])"
+    for ($i = 0; $i -lt $patterns.Count; $i++) {
+        $matchesFound = [regex]::Matches($content, $patterns[$i], [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+        foreach ($match in $matchesFound) {
+            if ($fixtureAllowlist.ContainsKey($relative) -and
+                $fixtureAllowlist[$relative] -ccontains $match.Value) { continue }
+            # The private-key header is exempt only inside the exact fake key fixture.
+            if ($relative -eq 'tests\unit\Nox.UnitTests\OpenSourceHardeningTests.cs' -and
+                $match.Value -ceq '-----BEGIN RSA PRIVATE KEY-----' -and
+                $content.Substring($match.Index).StartsWith('-----BEGIN RSA PRIVATE KEY-----\nabc\n-----END RSA PRIVATE KEY-----', [System.StringComparison]::Ordinal)) { continue }
+            # Never output the matching value: GitHub Actions logs may be public.
+            $line = 1 + [regex]::Matches($content.Substring(0, $match.Index), "\n").Count
+            $hits += "${relative}:${line}: rule $($i + 1) [REDACTED]"
         }
     }
 }
