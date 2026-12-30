@@ -2,6 +2,10 @@ name: Build portable Windows preview
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/portable-preview.yml'
 
 permissions:
   contents: read
