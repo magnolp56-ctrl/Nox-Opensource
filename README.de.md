@@ -27,6 +27,8 @@ Benutzerbezogen nach `%LOCALAPPDATA%\Programs\Nox` — **ohne Adminrechte**:
 .\scripts\install.ps1 -Uninstall
 ```
 
+Heruntergeladene ZIPs benötigen eine SHA-256-Prüfsumme. Der Installer akzeptiert nur den vorgesehenen Nox-Ordner. Unbekannte bestehende Ordner werden nicht ersetzt; frühere verwaltete Installationen bleiben als Backup erhalten. Benutzerdaten werden standardmäßig bei der Deinstallation bewahrt. Der echte Desktop-Start und Recovery müssen weiterhin manuell geprüft werden.
+
 CMD-Nutzer können `scripts\install.cmd` mit denselben Parametern ausführen. Bei fehlender Runtime bitte die offizielle [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) bzw. [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) installieren.
 
 ## Wichtigste Funktionen

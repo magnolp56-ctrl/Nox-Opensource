@@ -41,7 +41,7 @@ Per-user installation into `%LOCALAPPDATA%\Programs\Nox` — **no administrator 
 .\scripts\install.ps1 -Uninstall
 ```
 
-CMD users can run `scripts\install.cmd` with the same flags. If Windows prompts for a missing runtime, install the official [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) and [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+Downloaded ZIPs require their SHA-256 checksum. The installer only manages the dedicated per-user Nox directory; an existing unmarked folder is not replaced. Updates preserve a previous managed installation in a separate backup folder, and uninstall preserves user data by default. Windows CI tests isolated installer scenarios; the actual desktop launch and recovery must still be verified manually. CMD users can run `scripts\install.cmd` with the same flags. If Windows prompts for a missing runtime, install the official [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) and [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 
 Manual build & smoke-test commands live in [BUILD.md](BUILD.md).
 

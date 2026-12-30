@@ -42,6 +42,9 @@ dotnet build Nox.sln -c Release -p:Platform=x64 --no-restore
 dotnet test Nox.sln -c Release -p:Platform=x64 --no-build
 dotnet test Nox.sln -c Debug -p:Platform=x64 --no-build
 
+# Isolated installer checks (Windows, dummy packages only)
+.\scripts\test-installer.ps1
+
 # Safety and secret scan
 .\scripts\verify-safety.ps1
 

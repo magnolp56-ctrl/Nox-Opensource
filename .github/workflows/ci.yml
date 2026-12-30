@@ -28,6 +28,10 @@ jobs:
       - name: Run unit & integration tests
         run: dotnet test Nox.sln -c Release -p:Platform=x64 --no-build --verbosity normal
 
+      - name: Run isolated installer regression tests
+        shell: pwsh
+        run: .\scripts\test-installer.ps1
+
       - name: Run safety and secret scan
         shell: pwsh
         run: .\scripts\verify-safety.ps1
