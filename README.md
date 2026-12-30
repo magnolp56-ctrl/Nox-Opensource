@@ -8,6 +8,20 @@ Nox is a modular, privacy-first, AI-native desktop workspace built on top of **W
 
 > **Important:** Nox is **not** an OS kernel, not a Windows clone, not an Electron wrapper, and never replaces `explorer.exe`. Windows remains solely responsible for the kernel, drivers, hardware, Microsoft Defender, Windows Update, and UAC.
 
+## Download & quick start (Windows 11 x64)
+
+[**Windows releases**](https://github.com/magnolp56-ctrl/Nox-Opensource/releases)
+
+When a portable preview is available there:
+
+1. Download the `Nox-…-win-x64.zip` and `SHA256SUMS.txt` from the same release.
+2. Compare the ZIP's SHA-256 using `Get-FileHash -Algorithm SHA256 <path-to-zip>` in PowerShell.
+3. Extract the entire ZIP into a folder you own; keep the accompanying files together.
+4. Open `Nox/Nox.exe` directly. Do not run as administrator. If Windows reports a missing .NET runtime, install the [official .NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0). If WebView2 is missing, install the [official WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+5. Use **Return to Windows** to exit Nox. This is an unsigned preview, not a setup installer; do not bypass security warnings.
+
+If no binary is listed, use the [source build instructions](BUILD.md). Maintainers can prepare and review a ZIP as described in [PACKAGING.md](docs/PACKAGING.md).
+
 ## Status & Preview Scope
 
 - **Version:** `0.8.0-connect-preview` (contract `1.10.0`)

@@ -1,0 +1,51 @@
+name: Build portable Windows preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and test Release x64
+        shell: pwsh
+        run: |
+          dotnet restore Nox.sln -p:Platform=x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build Nox.sln -c Release -p:Platform=x64 --no-restore
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet test Nox.sln -c Release -p:Platform=x64 --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Package and verify archive
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          .\scripts\package-preview.ps1
+          $zips = @(Get-ChildItem -LiteralPath builds -Filter 'Nox-*-win-x64.zip' -File)
+          if ($zips.Count -ne 1) { throw 'Expected exactly one Nox release archive.' }
+          $zip = $zips[0]
+          $hash = (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $($zip.Name)" | Set-Content -LiteralPath builds\SHA256SUMS.txt -Encoding ascii
+          $dest = Join-Path $env:RUNNER_TEMP "nox-archive-$env:GITHUB_RUN_ID"
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath $dest
+          foreach ($file in @('Nox.exe','Nox.runtimeconfig.json','Nox.McpServer.exe','Nox.Connect.dll','apps/Nox.Recovery/Nox.Recovery.exe','apps/Nox.Apps.Notes/Nox.Notes.exe')) {
+            if (!(Test-Path -LiteralPath (Join-Path $dest "Nox/$file") -PathType Leaf)) { throw "Missing release file: $file" }
+          }
+          Write-Host 'Archive structure and checksum verified. Interactive Windows launch is a separate manual release gate.'
+      - name: Upload review artifact (no public release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: nox-portable-windows-preview
+          path: |
+            builds/Nox-*-win-x64.zip
+            builds/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
