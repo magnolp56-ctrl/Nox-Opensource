@@ -13,5 +13,5 @@
 | Self-approval / runaway agent loops | `NoxAgentSupervisor` (runtime/call/token/cost limits, `userTriggered` check, emergency stop) | VERIFIED |
 | Unverified LAN peer / MITM (`Nox.Connect`) | Mutual TLS 1.2/1.3, SPKI fingerprint pinning, 8-digit one-time code, opt-in receive grant | PARTIAL (physical two-PC LAN validation pending) |
 | Unsafe updates / experimental drift | `NoxUpdateEngine` (channel lock, SHA-256 check, explicit approval; Authenticode pending) | PARTIAL |
-| Untrusted plugin code in main process | `NoxPluginValidator` requires out-of-process isolation for third-party extensions | IMPLEMENTED |
+| Untrusted plugin code in main process | `NoxPluginValidator` performs manifest metadata validation only; full process isolation/sandboxing, publisher trust, and signed plugin installation are not yet implemented | PARTIAL |
 | Windows shell / OS tampering | No kernel/Defender/UAC/Update changes, `explorer.exe` untouched, standalone `Nox.Recovery.exe` | VERIFIED |

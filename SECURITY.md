@@ -40,7 +40,7 @@ Pairing ([docs/NOX_CONNECT.md](docs/NOX_CONNECT.md)) requires a verified SPKI pu
 
 The local `Nox.McpServer` opens no network port, and its 7 read-only tools cannot start processes. The MCP Hub in the desktop UI can launch a user-configured local command with the current Windows user's permissions; client-side tool limits do not sandbox that external process. Only connect trusted local programs and never pass credentials in arguments.
 
-Local skills are scanned on load and activation; executable code is never auto-approved. Pattern checks are defense-in-depth, not complete isolation. Full publisher trust and signed plugin installation are not yet implemented.
+Local skills are scanned on load and activation; executable code is never auto-approved. Pattern checks are defense-in-depth, not complete isolation. Plugin manifest validation (`NoxPluginValidator`) is implemented, but full process isolation, publisher trust, and signed plugin installation are not yet implemented.
 
 ## Verification
 
@@ -52,4 +52,4 @@ Run the automated safety and secret scan anytime:
 
 ## Reporting Vulnerabilities
 
-Please do not post secrets, tokens, or exploitable details with personal data in public issues. For responsible disclosure while private security advisories are being enabled, open a minimal issue asking maintainers for a private contact path — or wait until GitHub Private Vulnerability Reporting is enabled on the repository.
+**GitHub Private Vulnerability Reporting is enabled** on this repository. Please report security issues privately through the **Security → Report a vulnerability** tab instead of opening public issues, and never include secrets, tokens, or personal data.

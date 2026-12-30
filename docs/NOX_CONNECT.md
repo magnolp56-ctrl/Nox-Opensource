@@ -1,35 +1,35 @@
-# Nox Connect · Windows-Vorschau
+# Nox Connect · Windows Preview
 
-Mit Nox V8.0 kannst du einzelne Texte zwischen zwei Windows-PCs übergeben. Du brauchst auf beiden PCs dieselbe Vorschau, ein vertrauenswürdiges privates IPv4-Netz und direkten Zugriff auf beide Geräte. Es gibt keinen Cloud-Dienst für diese Funktion.
+With Nox V8.0 (`0.8.0-connect-preview`), you can hand off individual text snippets between two Windows PCs on a trusted private IPv4 network. Both PCs need the same preview build and direct user access. There is no cloud service involved.
 
-## Zwei PCs koppeln
+## Pair Two PCs
 
-1. Öffne auf **beiden PCs** in Nox **Einstellungen → Geräte → Nox Connect öffnen**. Alternativ gib `connect` in die Suche ein.
-2. Wähle auf jedem PC seine eigene lokale IPv4-Adresse. Klicke jeweils auf **Empfang starten**. Wenn mehrere Adressen erscheinen, wähle das gemeinsame private Netz. Prüfe bei einer Sperre unter **Datenschutz** den Netzwerkmodus und den Notfall-Stopp.
-3. Übertrage von **PC A** die komplette Einladung ab `NOX1` auf **PC B**. Du kannst auch **QR-Code anzeigen** wählen, nur den QR-Code als Bild übertragen und auf B **QR-Bild öffnen** wählen. Unterstützt werden PNG und JPEG bis 8 MiB und 12 Megapixel. Der Import füllt das Eingabefeld aus.
-4. Vergleiche auf **PC B** die vollständige Schlüsselkennung in der Einladung mit dem Original auf A. Sie steht hinter der Adresse. Bei einer Abweichung brich ab.
-5. Klicke auf **PC A** auf **Code erstellen**. Gib die acht Ziffern direkt auf **PC B** ein und wähle **PC koppeln**. Der Code gilt zwei Minuten, wird nach der ersten erfolgreichen Kopplung verworfen und nach drei Fehlversuchen gesperrt. Du kannst ihn jederzeit abbrechen. Teile ihn getrennt von der Einladung.
-6. Prüfe auf **beiden PCs** die Kennung unter **Gekoppelte Geräte** gegen die Einladung des jeweils anderen PCs. Mit **Verbindung testen** kannst du prüfen, ob der andere PC antwortet. Unbekannte Einträge sofort widerrufen.
+1. On **both PCs**, open **Settings → Devices → Open Nox Connect** (or search for `connect`).
+2. Select each PC's private IPv4 address and click **Start receiving**. If multiple addresses appear, pick the shared private network. If blocked, check **Network mode** under Privacy and verify **Emergency Stop** is off.
+3. Copy the full invitation starting with `NOX1` from **PC A** to **PC B**. Alternatively, click **Show QR code**, share only the QR image, and choose **Open QR image** on PC B (PNG/JPEG, max 8 MiB and 12 MP).
+4. On **PC B**, compare the full public-key fingerprint in the invitation against the original shown on PC A (after the IP:port). Abort if anything differs.
+5. On **PC A**, click **Create code**. Enter the 8 digits directly on **PC B** and click **Pair PC**. Codes expire after 2 minutes, invalidate after the first successful pairing, lock after 3 failed attempts, and can be canceled anytime. Share the code separately from the invitation.
+6. On **both PCs**, confirm the peer fingerprint under **Paired devices**. Use **Test connection** to check reachability. Revoke unknown entries immediately.
 
-## Text übergeben und Zugriff beenden
+## Send Text & End Access
 
-- Für eine Übergabe von A nach B schaltest du auf **B** beim Eintrag für **A** den Textempfang ein. Bei der Kopplung sind beide Richtungen gesperrt. Die Freigabe gilt bis zum Entzug oder einer erneuten Kopplung.
-- Gib auf **A** höchstens 2.000 Zeichen ein, wähle B als Empfänger und klicke auf **Text senden**. Vermeide persönliche Daten, Passwörter und Schlüssel. Der Filter erkennt nur einige typische Muster.
-- Auf **B** erscheint der letzte Text unten im Gerätefenster. Er lässt sich markieren oder verwerfen. Ein neuer Text ersetzt den vorherigen. Nox führt den Inhalt nie als Befehl aus und übernimmt ihn weder in den Chat noch in die Zwischenablage.
-- **Empfang stoppen** beendet die Sitzung und löscht die Anzeige, den Entwurf und einen offenen Code. Das geschieht auch beim Schließen des Gerätefensters, im Offline-Modus und beim Notfall-Stopp. Minimieren lässt die Sitzung aktiv.
-- **Kopplung widerrufen** entfernt das Gerät auf diesem PC. Entferne den Eintrag auch am Gegenstück, wenn beide Listen bereinigt sein sollen. Bereits übertragene Informationen lassen sich nicht zurückrufen.
+- To send from A to B, enable **Allow text receiving** for A on **PC B**. Both directions default to blocked on a new pairing. The grant stays active until revoked or re-paired.
+- On **PC A**, enter up to 2,000 characters, choose B as recipient, and click **Send text**. Avoid personal data, passwords, or keys — the secret filter only catches common patterns.
+- On **PC B**, the latest snippet appears at the bottom of the Devices window, where you can select or dismiss it. New snippets overwrite the previous one. Nox never executes incoming text, sends it to AI chat, or copies it to the clipboard.
+- **Stop receiving** ends the session and clears the view, draft, and any open code (also triggered by closing the Devices window, switching offline, or activating Emergency Stop). Minimizing leaves the session active.
+- **Revoke pairing** removes the peer on this PC. Remove it on the other PC too to clean up both lists. Already transmitted text cannot be recalled.
 
-## Wenn die Verbindung ausbleibt
+## Troubleshooting
 
-Nox bindet nur die gewählte IPv4-Adresse auf TCP-Port `47681`. Es ändert keine Firewall-Regeln. Gastnetze, voneinander isolierte WLAN-Clients, VPNs und lokale Netzwerkrichtlinien können die Verbindung verhindern. Prüfe zuerst die ausgewählten Adressen und den Status auf beiden PCs. Schalte keine Schutzfunktion ab. Bei geänderter Adresse oder Schlüsselkennung kopple die Geräte nach erneuter Prüfung neu.
+Nox binds only the chosen private IPv4 address on TCP port `47681` and does not modify firewall rules. Guest networks, Wi-Fi client isolation, VPNs, or local network policies may block connections. Verify the selected addresses and status on both PCs first — do not disable security features. Re-pair after an IP or key-ID change.
 
-Falls ein PC eine unterbrochene Kopplung bereits gespeichert hat, entferne den Eintrag vor dem nächsten Versuch. Eine fehlende Sendebestätigung schließt einen bereits erfolgten Empfang nicht aus. Prüfe vor dem Wiederholen den anderen Bildschirm.
+If an interrupted pairing left an entry on one PC, revoke it before retrying. A missing send acknowledgment does not guarantee the snippet was not received; check the other screen before resending.
 
-## Implementierung und Grenzen
+## Implementation & Limitations
 
-- `Nox.Connect` implementiert `INoxDeviceSyncChannel`. Der Dienst verarbeitet pro Verbindung eine typisierte Nachricht mit maximal 16 KiB. Der Gerätekanal unterstützt nur Kopplung, Verbindungstest und Textübergabe. Er enthält weder Dateizugriff noch Fernsteuerung, MCP-Aufrufe oder einen Hintergrundabgleich.
-- Nox verwendet [SslStream](https://learn.microsoft.com/en-us/dotnet/core/extensions/sslstream-best-practices) mit TLS 1.2 oder 1.3 und beidseitigen Zertifikaten. Die Einladung bindet die Zieladresse an den SHA-256-Fingerabdruck des öffentlichen Schlüssels (SPKI). Neue Identitäten werden nur während eines offenen Kopplungsfensters zur Codeprüfung zugelassen. Hier ersetzt der direkte Schlüsselaustausch die Vertrauenskette einer öffentlichen Zertifizierungsstelle.
-- Die private Geräteidentität entsteht erst beim ersten bestätigten Start im [Windows-CNG-Schlüsselspeicher](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cngkey.create?view=net-10.0) des Benutzers unter `Nox.Connect.Device.v1`. Die Anwendung erzeugt dafür ein [selbstsigniertes Zertifikat](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.x509certificates.certificaterequest.createselfsigned?view=net-10.0) und installiert keine Stammzertifikate.
-- `%LOCALAPPDATA%\Nox\data\devices.v1.bin` enthält per Windows DPAPI geschützte Gerätekennungen, Adressen, Ports, Freigaben und letzte Kontakte für höchstens 64 Geräte. Der private Schlüssel bleibt auch nach dem Widerruf eines Gegenstücks erhalten. Codes und Textinhalte landen weder in der Geräteliste noch im Berechtigungsprotokoll.
-- Die QR-Verarbeitung verwendet [ZXing.Net 0.16.11](https://www.nuget.org/packages/ZXing.Net/0.16.11) lokal. Der QR-Code enthält nur die öffentliche Einladung. Auch diese enthält eine lokale Adresse und eine wiedererkennbare Gerätekennung. Teile sie nur mit dem vorgesehenen Gegenstück.
-- Die automatisierten Netzwerktests verwenden getrennte temporäre Windows-Identitäten und Loopback. Die Abnahme zwischen zwei physischen PCs, die Prüfung der Netzwerkrichtlinien in verschiedenen Umgebungen und eine unabhängige Sicherheitsprüfung stehen aus. Android, Wear OS, Bluetooth, automatische Erkennung und die Synchronisierung ganzer Projekte gehören zu späteren Arbeitsschritten.
+- `Nox.Connect` implements `INoxDeviceSyncChannel`. The listener handles up to 4 concurrent connections (`SemaphoreSlim(4)`) with one typed message up to 16 KiB per TLS connection. It supports only pairing, ping/test, and text handoff — no file transfer, remote control, MCP calls, or background sync.
+- Uses `SslStream` with TLS 1.2 or 1.3 and mutual certificates. The invitation pins the target address to the SHA-256 SPKI public-key fingerprint. Unknown identities are accepted only during an open pairing window for code verification, replacing a public CA chain with direct key pinning.
+- The private device identity is created only on the first confirmed start inside the user's Windows CNG key store under `Nox.Connect.Device.v1` using a self-signed certificate; no root certificates are installed.
+- `%LOCALAPPDATA%\Nox\data\devices.v1.bin` stores DPAPI-protected device IDs, addresses, ports, receive grants, and last-seen timestamps for up to 64 peers. Codes and message contents are never persisted to the device registry or permission log.
+- QR rendering/reading uses `ZXing.Net 0.16.11` locally. The QR code holds only the public invitation (which still contains a local IP and reusable device ID — share only with the intended peer).
+- Automated tests use isolated temporary identities over loopback. Physical two-PC LAN validation, varied network policy testing, and an independent security audit are still pending. Android, Wear OS, Bluetooth, auto-discovery, and project sync are future work.

@@ -1,25 +1,29 @@
-# Nox Evolution Architecture (`0.7.0-evolution`)
+# Evolution Architecture
 
-## Grundsatz
-Nox Evolution verbessert Software, Konfigurationen, Skills und Workflows — **nicht** die Gewichte des zugrunde liegenden KI-Modells. Standardmodus ist **`Level2Recommend`** (nur Analyse und Vorschläge; keine automatische Selbstmodifikation).
+*Originally introduced in `0.7.0-evolution`; current repository version is `0.8.0-connect-preview`.*
 
-## Aktueller Umfang
+## Core Principle
 
-Die Ansicht startet die Analyse auf Anforderung. Der Quellpfad wird anhand von `Nox.sln` und `src/Nox.Desktop/Nox.Desktop.csproj` oberhalb des Ausgabeverzeichnisses ermittelt. Fehlt der Quellbaum, bleibt der Analyseknopf deaktiviert.
+Nox Evolution improves software, configuration, skills, and workflows — **not** underlying AI model weights. Default autonomy mode is **`Level2Recommend`** (analysis and proposals only; no automatic self-modification).
 
-Die Analyse zählt C#-Quellen und Projekte und sucht in Dateien bis 2 MiB nach TODO- und FIXME-Kommentaren. Sie überspringt unter anderem Build-Ausgaben und Verzeichnisverknüpfungen. Vorschläge zu Warnungen, Remote-MCP und Wake Word sind allgemeine Prüfpunkte. Der Scan startet weder einen Build noch eine Installation.
+## Current Scope
 
-Der Notfall-Stopp bricht die Analyse über das Abbruchsignal des Supervisors ab. Die Evaluierungslogik vergleicht übergebene Messwerte. Für automatische Implementierung, Freigabe und Rollback steht die Integration noch aus.
+- Analysis runs only when explicitly requested. The source root is discovered above the output directory by locating `Nox.sln` and `src/Nox.Desktop/Nox.Desktop.csproj`. If absent, the Analyze button stays disabled.
+- The scanner counts `.cs` and `.csproj` files and inspects files up to `2 MiB` for `TODO:` / `FIXME:` comments while skipping build outputs and reparse points. Proposals for compiler warnings, remote MCP, and local wake-word support are static review items independent of the scanned repo. The scan never triggers builds or installs.
+- Emergency stop cancels analysis via the supervisor's `CancellationToken`. Evaluation helpers compare provided snapshots. Automated isolated implementation, approval execution, and rollback remain future work.
 
-## Zielablauf mit 14 Stufen
+## Target 14-Stage Pipeline
+
 `OBSERVE → DIAGNOSE → PROPOSE → AUTHORIZE → ISOLATE → IMPLEMENT → BUILD → TEST → EVALUATE → REVIEW → APPROVE → DEPLOY → MONITOR → ROLLBACK IF REQUIRED`
 
-## Geschützte Sicherheitsgrenzen (`ProtectedSecurityBoundaries`)
+## Protected Security Boundaries (`ProtectedSecurityBoundaries`)
+
 `PermissionBroker`, `NoxMcpGateway`, `NoxAgentSupervisor`, `WindowsCredentialStore`, `WindowsDpapiProtector`, `Nox.Recovery`, `NoxUpdateEngine`, `PromptInjectionGuard`, `SecretRedactor`, `PathGuard`.
 
-Änderungen an diesen Komponenten werden ohne gesonderte technische Prüfung und ausdrückliche Benutzerfreigabe durch `NoxAutonomyPolicy` blockiert.
+Changes touching these components are blocked by `NoxAutonomyPolicy` without separate technical review and explicit user approval.
 
-## Update & Supply Chain
-- Release-Kanäle: `Stable` (Standard), `Preview`, `Developer`, `Experimental`.
-- SHA-256-Prüfsummen werden validiert — **ehrlicher Hinweis:** ein Hash allein ersetzt keine vertrauenswürdige Authenticode-Signatur (noch ausstehend vor externem Release).
-- Windows Update bleibt vollständig unter Windows-Kontrolle.
+## Updates & Supply Chain
+
+- Release channels: `Stable` (default), `Preview`, `Developer`, `Experimental`.
+- SHA-256 checksums are validated — **note:** a hash alone does not replace an Authenticode code-signing certificate (still pending prior to signed releases).
+- Windows Update remains entirely under Windows control.

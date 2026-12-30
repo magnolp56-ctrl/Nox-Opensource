@@ -1,10 +1,12 @@
-# Nox SDK in V7.0
+# Nox SDK
 
-`Nox.SDK` enthält den `NoxSdkClient` für lokale .NET-Anwendungen. Der Vertrag liegt in `Nox.Contracts`, die Beispielanwendung in `src/Nox.Apps.Notes`. Für die Projektversion `0.7.0-evolution` gilt die Vertragsversion `1.9.0`.
+*Originally introduced in `0.7.0-evolution` (contract `1.9.0`); current repository version is `0.8.0-connect-preview` (contract `1.10.0`).*
 
-1. Eine Anwendung beschreibt sich mit `NoxAppManifest` und einer eindeutigen App-ID.
-2. Der Client stellt Ereignisse, Benachrichtigungen, Berechtigungsprüfung, lokale Protokolle und Designwerte bereit.
-3. `TryWriteScopedJson` legt Daten im appbezogenen Verzeichnis ab. Zugangsdaten gehören ausschließlich in den Windows-Schlüsselspeicher.
-4. Die Anwendung gibt den Client beim Beenden mit `Dispose` frei.
+`Nox.SDK` provides `NoxSdkClient` for local .NET applications. Shared contracts live in `Nox.Contracts`, and the standalone sample app lives in `src/Nox.Apps.Notes`.
 
-MCP-Integrationen nutzen derzeit die [lokale StdIO-Schnittstelle](MCP_ARCHITECTURE.md). Ein veröffentlichtes MCP-SDK und die Installation nativer Drittanbieter-Plugins sind noch offen.
+1. An app identifies itself using `NoxAppManifest` and a unique app ID.
+2. `NoxSdkClient` exposes events, notifications, permission checks, local logging, and design tokens.
+3. `TryWriteScopedJson` writes data under an app-scoped directory. Credentials belong exclusively in Windows Credential Manager.
+4. Apps release client resources via `Dispose` on exit.
+
+MCP integrations currently use the [local StdIO interface](MCP_ARCHITECTURE.md). A published standalone MCP SDK, full plugin process isolation, and signed third-party plugin installation remain future work.
