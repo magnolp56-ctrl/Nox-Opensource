@@ -1,5 +1,7 @@
 # ROADMAP.md — Nox Entwicklungsroadmap (V2.0 → V9.0)
 
+> **Current V8 preview:** See [current project state](PROJECT_STATE.md) and [maintenance log](docs/MAINTENANCE_LOG.md). Priorities: verified portable distribution, clean Windows startup and recovery, then signed updates, LAN acceptance and localization. Earlier V2–V7 descriptions and commit references are historical development notes, not current release evidence.
+
 **NOX — ONE INTELLIGENCE. EVERY DEVICE.**
 
 ## Abgeschlossene / konsolidierte Phasen
@@ -9,7 +11,7 @@
 - **V5.1 (`ecosystem-v0.5.1`, `b173858`):** `NoxAppRouter`, interne Dateizuordnungen, `NoxShortcutRegistry`, `Nox Explorer`, `Nox Terminal`, `Nox System Monitor`, `Nox Settings` (20 Kategorien), `Nox App-Manager`, `Nox Notes`, `Nox Rechner`, `Nox Galerie`, `Nox Diagnose`, `Nox Ausführen`.
 - **V5.2 FINAL (`v5.2-final`):** Signature Design Language (`Obsidian #08090C` → `Violet #8B75FF`), suchbare Settings + Nicht stören + Sound-System, Explorer-Tastenkürzel, Terminal Split-Panel, System Monitor Rasterlinien, Fuzzy DE/EN-Suche, zweiter Notfall-Hotkey (`Strg+Alt+Umschalt+F12`), Shortcut JSON Export/Import, reale Terminal-/Netzwerk-/Safety-Integrationstests, `MASTER_CHECKLIST.md`.
 
-## Entwicklungsstand V7.0
+## Historischer Entwicklungsstand V7.0
 
 V7.0 integriert MCP Studio, einen lokalen Server, das Gateway, die Selbstanalyse und den gemeinsamen Notfall-Stopp. Die [Abnahme](FINAL_AUDIT.md) unterscheidet vorhandene Funktionen von offenen Anforderungen.
 

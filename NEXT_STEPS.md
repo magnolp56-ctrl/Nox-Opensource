@@ -1,5 +1,14 @@
 # Nächste Schritte für Nox V8.0
 
+## Aktuelle Prioritäten (30. Dezember 2026)
+
+1. Das neueste konkrete ZIP verifizieren und in einem sauberen Windows-Benutzerprofil starten; Recovery und Rückkehr zu Windows testen.
+2. Nach dokumentierter Prüfung ein klar gekennzeichnetes, unsigniertes GitHub-Prerelease veröffentlichen. Siehe [Release-Checkliste](docs/PACKAGING.md).
+3. Sichere automatische Updates mit signierter Herkunft, ausdrücklicher Installationsfreigabe und getesteter Rückkehr zur vorherigen Version planen; Benutzerdaten schützen.
+4. Die verbleibenden Compiler-Warnungen, Lokalisierung, UI und zwei reale LAN-Geräte gezielt prüfen.
+
+## Weitere V8-Entwicklung
+
 1. [Nox Connect](docs/NOX_CONNECT.md) auf zwei physischen Windows-PCs mit verschiedenen Adressen prüfen. QR-Import, beide Übertragungsrichtungen, Netzverlust, Widerruf, Offline-Wechsel und Notfall-Stopp protokollieren.
 2. Für den nächsten mobilen Schritt die Android-Bauumgebung, Testgerät und Kompatibilität der Geräteschlüssel prüfen. Das Protokoll vor der Übernahme unabhängig prüfen lassen.
 3. Pro Datenart eigene Freigaben, Löschung und Konfliktbehandlung planen, bevor Konversationen, Aufgaben oder Projekte synchronisiert werden.
@@ -15,7 +24,7 @@
 Mehrere der nachfolgend genannten Projekte sind inzwischen vorhanden.
 
 1. **Runtime-Feinschliff & manuelle UI-Verifikation (Priorität 1):**
-   - `Nox.exe` auf dem Zielgerät (Acer Aspire A315-58, 1920×1080) interaktiv prüfen: Desktop-Layout, DPI-Skalierung, Glass/Mica vs. Performance Mode, Core-Audio-Lautstärke, Tray-Menü, Notfall-Hotkey (`Strg+Alt+Umschalt+X`) und `Nox.Recovery.exe`.
+   - `Nox.exe` auf einem Windows-Testgerät interaktiv prüfen: Desktop-Layout, DPI-Skalierung, Glass/Mica vs. Performance Mode, Core-Audio-Lautstärke, Tray-Menü, Notfall-Hotkey (`Strg+Alt+Umschalt+X`) und `Nox.Recovery.exe`.
    - Falls ein lokales Ollama installiert wird (`ollama serve` + z. B. kleines Modell für 8 GB RAM wie `qwen2.5:3b` oder `llama3.2:1b`), Ende-zu-Ende-Streaming mit `Nox KI` testen.
 2. **Phase 6 — Nox Browser (Priorität 2):**
    - Neues Projekt `src/Nox.Browser` anlegen (`Microsoft.Web.WebView2`), da WebView2 Evergreen `159.0.4402.78` bereits installiert ist.

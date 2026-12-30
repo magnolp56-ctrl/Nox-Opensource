@@ -1,6 +1,6 @@
 # Nox — Project overview
 
-A short technical introduction for new users, developers and reviewers.
+A short technical introduction for new users, developers and reviewers. For an independent record of individual repository changes, see the [maintenance log](MAINTENANCE_LOG.md).
 
 **Nox** is an independently developed, MIT-licensed, AI-native desktop workspace for Windows 11 x64. It runs above Windows instead of replacing its shell or kernel.
 
@@ -48,4 +48,4 @@ A separate [packaging run](https://github.com/magnolp56-ctrl/Nox-Opensource/acti
 
 The current version is a Windows development preview (`0.8.0-connect-preview`). A signed installer, in-app automatic updates, Android/Wear OS support and live multi-device acceptance testing remain open. The generated ZIP still requires a clean-profile launch and recovery test before public binary publication. Some UI strings remain in German, and warnings are being reduced. We welcome real feedback and contributions rather than claiming production readiness.
 
-Nox is independent of Windows and AI-provider vendors. External AI access is subject to the selected provider's availability and billing.
+Nox is an independent project and is not affiliated with Microsoft or AI-provider vendors. External AI access is subject to the selected provider's availability and billing.

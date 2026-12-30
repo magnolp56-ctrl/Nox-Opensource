@@ -1,5 +1,7 @@
 # Nox V7.0 · Checkliste (`0.7.0-evolution`)
 
+> **Historical V7 record.** The measurements, checkmarks and conclusions below apply to the originally documented version only. For the current V8 preview, see [PROJECT_STATE.md](PROJECT_STATE.md), [TEST_REPORT.md](TEST_REPORT.md) and [docs/MAINTENANCE_LOG.md](docs/MAINTENANCE_LOG.md).
+
 **Status-Legende:** `VERIFIED` = implementiert + real ausgeführt/getestet · `IMPLEMENTED` = Code + Build vorhanden, interaktiver Live-Test offen · `PARTIAL` = funktionsfähige Teilumsetzung (Einschränkung dokumentiert) · `PLANNED` = Roadmap (noch nicht implementiert) · `BLOCKED` = durch OS-/Plattformgrenze blockiert · `FAILED` = fehlerhaft.
 
 ## Core & Architektur

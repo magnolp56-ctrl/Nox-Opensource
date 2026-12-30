@@ -1,6 +1,6 @@
 # TASKS.md — Aufgabenübersicht
 
-Für V7.0 gelten die [Aufgabenliste](TASK_TRACKER.md) und die [Abnahmekriterien](FINAL_AUDIT.md).
+Aktuell gelten der [V8-Projektstand](PROJECT_STATE.md), die [Aufgabenliste](TASK_TRACKER.md) und [Nächsten Schritte](NEXT_STEPS.md). Die [frühere V7-Abnahme](FINAL_AUDIT.md) bleibt ein historischer Nachweis.
 
 ## Erledigt (Phase 0–5 Foundation)
 - [x] Hardware-, OS- und Toolchain-Analyse (`Phase 0`)

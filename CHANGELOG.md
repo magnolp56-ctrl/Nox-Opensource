@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+## Unreleased — public repository maintenance (30 December 2026)
+
+- Clarified download and quick-start instructions, added automatic Windows portable preview builds and a manually gated prerelease process.
+- Hardened repository secret scanning to omit matching secret values from CI logs; documented matching test results.
+- Added a concise project overview, contributor entry points and a separate [maintenance log](docs/MAINTENANCE_LOG.md).
+- Aligned current-state documentation with V8. The runtime package version is unchanged; signed setup, automatic in-app updates and fresh-profile release validation remain open.
+
 ## [0.8.0-connect-preview] — 2026-12-26 · V8.0 Windows-Vorschau
 
 - [Nox Connect](docs/NOX_CONNECT.md) ist als 18. Projekt eingebunden. Die Geräteansicht öffnet sich über Einstellungen, App-Launcher und Suche.

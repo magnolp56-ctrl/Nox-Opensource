@@ -1,5 +1,7 @@
 # Current V8 verification — 30 December 2026
 
+> **Additional verification:** The security-scan update at [b96ddba](https://github.com/magnolp56-ctrl/Nox-Opensource/commit/b96ddba3aca639463ef33462701a731b48379954) passed [Windows CI run 52742218576](https://github.com/magnolp56-ctrl/Nox-Opensource/actions/runs/52742218576): 86 unit tests, 22 integration tests, 0 build errors, 49 warnings, safety scan passed. See the [maintenance log](docs/MAINTENANCE_LOG.md) and current workflow runs for later commits.
+
 **Version:** `0.8.0-connect-preview`  
 **Verified commit:** [`78ed86f`](https://github.com/magnolp56-ctrl/Nox-Opensource/commit/78ed86fc4a1e08ed9a6c8a53b77e9b8e27d5b09a)
 

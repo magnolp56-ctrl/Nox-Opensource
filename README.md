@@ -31,7 +31,7 @@ When a portable preview is available there:
 
 If no package is available, use the [source build instructions](BUILD.md). See the [release checklist](docs/PACKAGING.md).
 
-New to the codebase? [Read the concise project overview](docs/PROJECT_OVERVIEW.md) for a feature map, evidence and entry points.
+New to the codebase? [Read the concise project overview](docs/PROJECT_OVERVIEW.md) for a feature map, evidence and entry points. See the [public maintenance log](docs/MAINTENANCE_LOG.md) for individual verified changes.
 
 ## Status & Preview Scope
 

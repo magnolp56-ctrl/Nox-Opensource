@@ -1,6 +1,16 @@
-# Nox V7.0 · Projektstand vom 26. Dezember 2026
+# Nox V8.0 · Current project state (30 December 2026)
 
-**V7.0 ist der aktuelle Entwicklungsstand. Die vollständige Abnahme ist noch offen.**
+**Current version:** `0.8.0-connect-preview`, contract `1.10.0`, 18 projects. This is an unsigned Windows preview, not production-ready or a replacement for Windows.
+
+- [Project overview](docs/PROJECT_OVERVIEW.md) and [public maintenance log](docs/MAINTENANCE_LOG.md)
+- [Latest CI runs](https://github.com/magnolp56-ctrl/Nox-Opensource/actions/workflows/ci.yml): verified run [52742218576](https://github.com/magnolp56-ctrl/Nox-Opensource/actions/runs/52742218576) passed 108 automated tests (86 unit and 22 integration), with 0 build errors and 49 warnings on its recorded commit.
+- [Windows preview packaging](docs/PACKAGING.md): automatic ZIP preparation and checksum verification; a clean Windows profile launch and recovery test remain required before publishing a binary prerelease.
+- [Known issues](KNOWN_ISSUES.md) and [next steps](NEXT_STEPS.md) distinguish unverified functions and future work.
+
+## Historical V7 state (26 December 2026)
+
+The record below is preserved as an archive and does not describe the current version.
+
 
 | Merkmal | Stand |
 |---|---|

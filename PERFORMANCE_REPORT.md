@@ -1,5 +1,7 @@
 # Nox V7.0 · Ressourcenmessung am 26. Dezember 2026
 
+> **Historical V7 record.** The measurements, checkmarks and conclusions below apply to the originally documented version only. For the current V8 preview, see [PROJECT_STATE.md](PROJECT_STATE.md), [TEST_REPORT.md](TEST_REPORT.md) and [docs/MAINTENANCE_LOG.md](docs/MAINTENANCE_LOG.md).
+
 Release x64, Profil `Eco` und Darstellung `Minimal`. Gemessen wurde die Zeit zwischen dem Start des Prozesses und dem ersten erkennbaren Fensterhandle. Die CPU-Stichprobe begann drei Sekunden danach und lief rund 2,6 Sekunden. Der Wert bezieht sich auf alle logischen Prozessoren. Im Hintergrund liefen Entwicklungswerkzeuge.
 
 | Startargument für `--open-window` | Zeit zum Fenster | Arbeitssatz | Privat | Spitze bis zur Messung | CPU |
