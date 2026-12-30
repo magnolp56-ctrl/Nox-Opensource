@@ -1,0 +1,87 @@
+name: Publish verified Windows preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      package_run_id:
+        description: 'Successful packaging run ID for this exact main commit'
+        required: true
+        type: string
+      manual_test_passed:
+        description: 'I verified the exact archive on a clean Windows profile and checked recovery and privacy'
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: publish-windows-preview
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && inputs.manual_test_passed == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ inputs.package_run_id }}
+      REPO: ${{ github.repository }}
+      HEAD_SHA: ${{ github.sha }}
+    steps:
+      - name: Verify the tested package provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$REPO/actions/runs/$RUN_ID" > run.json
+          jq -e --arg sha "$HEAD_SHA" --arg repo "$REPO" '
+            .conclusion == "success" and .head_branch == "main" and
+            .head_sha == $sha and .head_repository.full_name == $repo and
+            .path == ".github/workflows/portable-preview.yml"
+          ' run.json >/dev/null
+          gh api "repos/$REPO/actions/workflows/ci.yml/runs?head_sha=$HEAD_SHA&status=success" > ci.json
+          jq -e --arg sha "$HEAD_SHA" '.workflow_runs | any(.head_sha == $sha and .head_branch == "main" and .conclusion == "success")' ci.json >/dev/null
+      - name: Fetch and verify the exact reviewed artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh run download "$RUN_ID" --repo "$REPO" --name nox-portable-windows-preview --dir staging
+          cd staging
+          shopt -s nullglob
+          files=(Nox-*-win-x64.zip)
+          [[ ${#files[@]} -eq 1 && -f SHA256SUMS.txt ]]
+          zip="${files[0]}"
+          [[ "$zip" =~ ^Nox-([0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?)-win-x64\.zip$ ]]
+          version="${BASH_REMATCH[1]}"
+          expected="$(awk 'NR == 1 {print $1}' SHA256SUMS.txt)"
+          actual="$(sha256sum "$zip" | awk '{print $1}')"
+          [[ "$expected" =~ ^[a-fA-F0-9]{64}$ && "${expected,,}" == "$actual" ]]
+          printf '%s  %s\n' "$actual" "$zip" > SHA256SUMS.txt
+          unzip -tq "$zip" >/dev/null
+          printf 'ZIP_FILE=%s\nVERSION=%s\n' "$zip" "$version" >> "$GITHUB_ENV"
+      - name: Publish new prerelease without replacing an earlier version
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Refuse stale main and existing tags (including tags without a release).
+          [[ "$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)" == "$HEAD_SHA" ]]
+          tag="v$VERSION"
+          if gh api "repos/$REPO/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "Version tag already exists; increase the version instead."
+            exit 1
+          fi
+          cat > notes.md <<EOF
+          Unsigned portable Windows 11 x64 preview of Nox.
+          
+          Reviewed build: $HEAD_SHA
+          Packaging run: https://github.com/$REPO/actions/runs/$RUN_ID
+          
+          Download the Nox ZIP and SHA256SUMS.txt, verify the SHA-256, and extract to a fresh folder you own. Open Nox/Nox.exe without administrator privileges. Install the official .NET 10 Desktop Runtime and WebView2 Runtime if needed. Do not bypass security warnings. This preview is not a signed installer and does not have automatic updates.
+          
+          See https://github.com/$REPO/blob/$HEAD_SHA/KNOWN_ISSUES.md for limitations and recovery guidance.
+          EOF
+          gh release create "$tag" "staging/$ZIP_FILE" staging/SHA256SUMS.txt --repo "$REPO" --target "$HEAD_SHA" --title "Nox $VERSION (Windows preview)" --notes-file notes.md --prerelease

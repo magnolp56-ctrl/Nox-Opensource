@@ -1,6 +1,13 @@
-# Nox
+<p align="center"><img src="src/Nox.Desktop/Assets/nox-logo-256.png" width="100" alt="Nox logo" /></p>
 
-**ONE INTELLIGENCE. EVERY DEVICE.**
+<h1 align="center">Nox</h1>
+<p align="center"><strong>ONE INTELLIGENCE. EVERY DEVICE.</strong></p>
+<p align="center">
+  <a href="https://github.com/magnolp56-ctrl/Nox-Opensource/actions/workflows/ci.yml"><img src="https://github.com/magnolp56-ctrl/Nox-Opensource/actions/workflows/ci.yml/badge.svg" alt="Windows CI" /></a>
+  <a href="LICENSE">MIT License</a> · Windows 11 x64 · .NET 10 · WinUI 3
+</p>
+
+<p align="center"><a href="https://github.com/magnolp56-ctrl/Nox-Opensource/releases">Windows releases</a> · <a href="https://github.com/magnolp56-ctrl/Nox-Opensource/actions/workflows/portable-preview.yml">Preview builds</a> · <a href="TEST_REPORT.md">Test evidence</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 
 *Read this in [German (Deutsch)](README.de.md).*
 
@@ -20,7 +27,9 @@ When a portable preview is available there:
 4. Open `Nox/Nox.exe` directly. Do not run as administrator. If Windows reports a missing .NET runtime, install the [official .NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0). If WebView2 is missing, install the [official WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 5. Use **Return to Windows** to exit Nox. This is an unsigned preview, not a setup installer; do not bypass security warnings.
 
-If no binary is listed, use the [source build instructions](BUILD.md). Maintainers can prepare and review a ZIP as described in [PACKAGING.md](docs/PACKAGING.md).
+**Want to test the newest development build?** Open [Preview builds](https://github.com/magnolp56-ctrl/Nox-Opensource/actions/workflows/portable-preview.yml), select a successful run and download `nox-portable-windows-preview` under Artifacts (GitHub sign-in required). Extract the outer ZIP to get the Nox ZIP and checksum, then follow the steps above. These are temporary unsigned test packages, not public releases.
+
+If no package is available, use the [source build instructions](BUILD.md). See the [release checklist](docs/PACKAGING.md).
 
 ## Status & Preview Scope
 
@@ -30,6 +39,14 @@ If no binary is listed, use the [source build instructions](BUILD.md). Maintaine
 - **Autostart:** **Disabled** by default
 - **License:** [MIT](LICENSE)
 - **Known limits:** See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and [SECURITY.md](SECURITY.md)
+
+## Try Nox in three minutes
+
+- Explore the native desktop, launcher and system monitor; no AI account is needed for these local views.
+- Open Settings → Appearance to personalize the workspace. Return to Windows is always available.
+- For AI, configure your own supported local or remote provider. API usage is not included; external providers have their own terms and billing.
+
+**Current scope:** Windows preview. See [verified tests](TEST_REPORT.md) and [known limitations](KNOWN_ISSUES.md). Mobile clients, signed installers and automatic updates are not yet available.
 
 ## Key Features
 

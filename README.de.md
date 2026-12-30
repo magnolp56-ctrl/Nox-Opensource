@@ -1,6 +1,13 @@
-# Nox
+<p align="center"><img src="src/Nox.Desktop/Assets/nox-logo-256.png" width="100" alt="Nox logo" /></p>
 
-**ONE INTELLIGENCE. EVERY DEVICE.**
+<h1 align="center">Nox</h1>
+<p align="center"><strong>ONE INTELLIGENCE. EVERY DEVICE.</strong></p>
+<p align="center">
+  <a href="https://github.com/magnolp56-ctrl/Nox-Opensource/actions/workflows/ci.yml"><img src="https://github.com/magnolp56-ctrl/Nox-Opensource/actions/workflows/ci.yml/badge.svg" alt="Windows CI" /></a>
+  <a href="LICENSE">MIT License</a> · Windows 11 x64 · .NET 10 · WinUI 3
+</p>
+
+<p align="center"><a href="https://github.com/magnolp56-ctrl/Nox-Opensource/releases">Windows-Downloads</a> · <a href="https://github.com/magnolp56-ctrl/Nox-Opensource/actions/workflows/portable-preview.yml">Vorschau-Builds</a> · <a href="TEST_REPORT.md">Testnachweise</a> · <a href="CONTRIBUTING.md">Mitwirken</a></p>
 
 *Englische Übersicht: [README.md](README.md).*
 
@@ -20,7 +27,9 @@ Sobald dort eine portable Vorschau verfügbar ist:
 4. `Nox/Nox.exe` direkt öffnen, nicht als Administrator. Fehlt die .NET-Laufzeit, die offizielle [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) installieren. Fehlt WebView2, die [offizielle WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) installieren.
 5. Mit **Zurück zu Windows** beenden. Dies ist eine unsignierte Vorschau, kein Setup-Installer; Sicherheitshinweise nicht umgehen.
 
-Solange kein Binärpaket angeboten wird, gilt die [Build-Anleitung](BUILD.md). Für Maintainer: [ZIP erstellen und prüfen](docs/PACKAGING.md).
+**Neuesten Entwicklungsstand ausprobieren?** Öffne die [Vorschau-Builds](https://github.com/magnolp56-ctrl/Nox-Opensource/actions/workflows/portable-preview.yml), wähle einen erfolgreichen Lauf und lade unter Artifacts `nox-portable-windows-preview` herunter (GitHub-Anmeldung erforderlich). Aus dem äußeren ZIP erhältst du das Nox-ZIP und die Prüfsumme. Es handelt sich um temporäre, unsignierte Testpakete, nicht um veröffentlichte Releases.
+
+Wenn kein Paket verfügbar ist, gilt die [Build-Anleitung](BUILD.md). Siehe [Release-Checkliste](docs/PACKAGING.md).
 
 ## Nox V8.0 · Connect-Vorschau
 
@@ -32,6 +41,14 @@ Solange kein Binärpaket angeboten wird, gilt die [Build-Anleitung](BUILD.md). F
 - **Anpassbarkeit (Name & Farben):** Produktname, Tagline, Anzeigename, Akzent-/Hintergrundfarben, Schriftgröße und Wallpaper sind direkt unter **Einstellungen → Erscheinungsbild** live änderbar. Details und Fork-Umbenennung (`scripts/rename-project.ps1`) stehen in [docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md).
 
 Unter **Einstellungen → Geräte → Nox Connect öffnen** kannst du zwei Windows-PCs im privaten IPv4-Netz koppeln und einzelne Texte übergeben. Der Empfang bleibt bis zum Start durch den Benutzer aus. Die [Anleitung](docs/NOX_CONNECT.md) erklärt QR-Einladung, Einmalcode, Freigaben und Widerruf.
+
+## Nox ausprobieren
+
+- Desktop, Launcher und Systemmonitor öffnen; dafür wird kein KI-Konto benötigt.
+- Unter Einstellungen → Erscheinungsbild die Oberfläche anpassen. Über „Zurück zu Windows“ jederzeit beenden.
+- Für KI einen eigenen unterstützten lokalen oder externen Anbieter konfigurieren. Externe API-Nutzung ist nicht enthalten und kann separat kosten.
+
+**Aktueller Umfang:** Windows-Vorschau. [Testnachweise](TEST_REPORT.md) und [Einschränkungen](KNOWN_ISSUES.md) sind dokumentiert. Mobile Clients, signierte Installer und automatische Updates sind noch nicht verfügbar.
 
 ## Rückkehr zu Windows (5 unabhängige Wege)
 
