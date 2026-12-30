@@ -1,6 +1,6 @@
 # TASKS.md — Aufgabenübersicht
 
-Aktuell gelten der [V8-Projektstand](PROJECT_STATE.md), die [Aufgabenliste](TASK_TRACKER.md) und [Nächsten Schritte](NEXT_STEPS.md). Die [frühere V7-Abnahme](FINAL_AUDIT.md) bleibt ein historischer Nachweis.
+Für V7.0 gelten die [Aufgabenliste](TASK_TRACKER.md) und die [Abnahmekriterien](FINAL_AUDIT.md).
 
 ## Erledigt (Phase 0–5 Foundation)
 - [x] Hardware-, OS- und Toolchain-Analyse (`Phase 0`)
@@ -19,7 +19,7 @@ Aktuell gelten der [V8-Projektstand](PROJECT_STATE.md), die [Aufgabenliste](TASK
 ## Historische Planung ab Phase 6
 
 Die folgenden Punkte stammen aus der Foundation-Planung. Der aktuelle Stand steht in [TASK_TRACKER.md](TASK_TRACKER.md).
-- [x] **Phase 6 — Nox Browser:** WebView2 Evergreen (`159.0.4402.78`) als isoliertes Browser-Modul integrieren
+- [x] **Phase 6 — Nox Browser:** WebView2 Evergreen (`159.x`) als isoliertes Browser-Modul integrieren
 - [ ] **Phase 7 — Nox Gaming & Performance:** Prozessbasierte Spielerkennung, Gaming-Modus-Banner, echte Vorher/Nachher-Messungen
 - [x] **Phase 8 — Nox SDK:** NuGet-fähiges SDK-Projekt + mindestens eine eigenständige Beispielanwendung (z. B. Nox Notes)
 - [ ] **Phase 9 — Nox Developer & Self-Diagnostics:** 14-stufiger kontrollierter Reparatur-Workflow mit Git-Branching & Rollback

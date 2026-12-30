@@ -23,10 +23,10 @@ This is a factual record for **Nox-Opensource**, separate from the [project intr
 | Need | Current source |
 | --- | --- |
 | Short introduction | [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) |
-| Current project state and priorities | [PROJECT_STATE.md](../PROJECT_STATE.md), [NEXT_STEPS.md](../NEXT_STEPS.md), [TASK_TRACKER.md](../TASK_TRACKER.md) |
+| Current project state and priorities | [PROJECT_STATE.md](../docs/archive/PROJECT_STATE.md), [NEXT_STEPS.md](../docs/archive/NEXT_STEPS.md), [TASK_TRACKER.md](../docs/archive/TASK_TRACKER.md) |
 | Verified results | [TEST_REPORT.md](../TEST_REPORT.md) and GitHub Actions |
 | Distribution | [README.md](../README.md), [PACKAGING.md](PACKAGING.md) |
 | Architecture and safety | [ARCHITECTURE.md](../ARCHITECTURE.md), [SECURITY.md](../SECURITY.md), [THREAT_MODEL.md](THREAT_MODEL.md) |
-| Historical evidence | Earlier sections in [CHANGELOG.md](../CHANGELOG.md), [FINAL_AUDIT.md](../FINAL_AUDIT.md), [MASTER_CHECKLIST.md](../MASTER_CHECKLIST.md), [PERFORMANCE_REPORT.md](../PERFORMANCE_REPORT.md) and the [handoff directory](../handoff) |
+| Historical evidence | Earlier sections in [CHANGELOG.md](../CHANGELOG.md), [FINAL_AUDIT.md](../docs/archive/FINAL_AUDIT.md), [MASTER_CHECKLIST.md](../docs/archive/MASTER_CHECKLIST.md), [PERFORMANCE_REPORT.md](../docs/archive/PERFORMANCE_REPORT.md) and the [handoff directory](archive/handoff) |
 
 Historical records describe their originally tested versions. They are retained for transparency and are not proof for current binaries. The project is independently maintained; this record does not imply affiliation with any AI provider.

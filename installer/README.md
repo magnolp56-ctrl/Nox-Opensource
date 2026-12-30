@@ -1,14 +1,11 @@
-# Nox Installer (Vorbereitet — Phase 10)
+# Installer Notes
 
-Status: **Vorbereitet** (Architektur dokumentiert, Paketierung und Signierung folgen in Phase 10).
+For current per-user preview installation (no administrator rights required), use [scripts/install.ps1](../scripts/install.ps1) or [scripts/install.cmd](../scripts/install.cmd).
 
-Geplante Zielartefakte:
-- `Nox.Setup.exe` oder benutzerbezogenes MSIX-Paket (kein Admin-Zwang für Basisinstallation)
-- `Nox.exe` (Native WinUI 3 Anwendung)
-- `Nox.Recovery.exe` (Unabhängiges Recovery-Werkzeug ohne WinUI-3-Abhängigkeit)
-- SHA-256-Prüfsummendatei (`SHA256SUMS.txt`)
-- Vollständige Deinstallation inkl. optionaler Bereinigung von `%LocalAppData%\Nox`
+A signed MSIX/setup installer is planned for a later milestone:
 
-Signaturhinweis:
-- Für öffentliche Distribution wird ein gültiges Code-Signing-Zertifikat (z. B. EV/OV Code Signing oder Azure Trusted Signing) benötigt.
-- Es werden keine erfundenen, selbst-signierten oder ungeprüften Produktionssignaturen eingebettet.
+- Per-user install without requiring elevation
+- Standalone `Nox.Recovery.exe` (no WinUI 3 dependency)
+- Verified `SHA256SUMS.txt` checksum alongside every release ZIP
+- Clean uninstall with optional removal of `%LOCALAPPDATA%\Nox`
+- Valid Authenticode / Azure Trusted Signing certificate before claiming signed-release status (no self-signed production signatures)

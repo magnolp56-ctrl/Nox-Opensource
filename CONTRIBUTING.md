@@ -26,11 +26,3 @@ Thank you for your interest in contributing! This project is open source under t
 
 - Use the GitHub issue templates in `.github/ISSUE_TEMPLATE/` for bugs and feature requests.
 - For security vulnerabilities, please review [SECURITY.md](SECURITY.md) before filing a public report.
-
-## Small, useful first contributions
-
-- Reproduce a [known issue](KNOWN_ISSUES.md) on Windows 11 with the current preview, and attach minimal steps and the commit/version. Avoid personal paths, API keys and private data.
-- Translate one view's German labels into the existing localization system, or replace hard-coded colors with existing design tokens.
-- Add a regression test for a specific bug or permission boundary. Include the failing case and the fix.
-
-Start with a small pull request. Open a discussion in an issue before making large architecture changes. Use [the test report](TEST_REPORT.md) and the Actions checks to verify your contribution.

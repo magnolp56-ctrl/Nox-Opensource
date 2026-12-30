@@ -1,18 +1,5 @@
 # Nox V7.0 · Aufgaben und Freigaben
 
-> **Current V8 status (30 December 2026):** The following new priorities supersede the archived V7 planning table. Refer to [public maintenance log](docs/MAINTENANCE_LOG.md), [test evidence](TEST_REPORT.md), and [known issues](KNOWN_ISSUES.md).
-
-| Area | Status | Next verified step |
-| --- | --- | --- |
-| Windows CI (recorded commit) | VERIFIED | 108 tests passed, 0 build errors. Re-run for each new commit. |
-| Portable preview package | PARTIAL | Automated package and checksum verified previously; clean-profile Windows launch required for current ZIP. |
-| Public releases | PARTIAL | Manually gated publication workflow added; not yet executed. |
-| Automatic update and rollback | PLANNED | Design signed provenance and recovery tests before implementation. |
-| LAN/device acceptance | PARTIAL | Two physical Windows devices and reconnect/revocation tests remain open. |
-| Warning reduction and UI polish | PARTIAL | Fix compiler warnings and improve localization incrementally. |
-
-## Archived V7 tracker
-
 Stand 26. Dezember 2026. Die [Abnahme](FINAL_AUDIT.md) beschreibt die Nachweise. V7.0 ist ein Entwicklungsstand.
 
 | Bereich | Status | Nächster prüfbarer Schritt |

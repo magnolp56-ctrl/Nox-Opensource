@@ -2,7 +2,7 @@
 
 ## ADR-001: Native WinUI 3 + .NET 10 LTS statt Electron
 - **Status:** Angenommen
-- **Kontext:** Testgerät besitzt 8 GB RAM und Dual-Core i3-1115G4. Das Protokoll schließt Electron ohne triftigen Grund aus.
+- **Kontext:** Testgerät besitzt 8 GB RAM und dual-core x64 CPU. Das Protokoll schließt Electron ohne triftigen Grund aus.
 - **Entscheidung:** Natives WinUI 3 mit `Microsoft.WindowsAppSDK 2.7.2` (Runtime `2.7.2.0` bereits installiert) und `.NET 10` LTS (`net10.0` / `net10.0-windows10.0.22621.0`).
 - **Konsequenz:** Geringerer RAM-Bedarf, echte Mica-/DesktopAcrylic-Materialien, direkter Win32-/COM-Zugriff, volle VS-2026-Kompatibilität.
 

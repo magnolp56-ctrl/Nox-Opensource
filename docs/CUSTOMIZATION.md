@@ -48,5 +48,5 @@ To rebrand the codebase itself for a fork, run the dry-run helper first:
 
 - **Protocol compatibility (`NOX1`):** By default, `rename-project.ps1` keeps the `NOX1` invitation prefix in `Nox.Connect` intact so two compatible forks can still parse each other's pairing strings. Pass `-IncludeProtocolToken` only if you intentionally want an incompatible protocol.
 - **App data paths & mutexes:** Changing `Nox` to another name also updates `%LOCALAPPDATA%\<Name>`, `Local\<Name>.Desktop.SingleInstance.v1`, and the autostart registry value name — so the forked build runs side-by-side without overwriting existing local settings.
-- **Visual assets:** Replace `assets/nox-icon.ico`, `assets/nox-logo-256.png`, and `src/Nox.Desktop/Assets/*` with your own artwork if desired.
+- **Visual assets:** Replace `src/Nox.Desktop/Assets/nox-icon.ico`, `src/Nox.Desktop/Assets/nox-logo-256.png`, and `src/Nox.Desktop/Assets/wallpapers/*` with your own artwork if desired. *(Duplicate root `assets/` copies were removed to save 12 MB in the repository.)*
 - **Hardcoded colors:** Most UI surfaces read from `NoxTheme.xaml` and `NoxGlassController.ApplyAccentResources(...)`. Some view-level XAML elements (listed in [KNOWN_ISSUES.md](../KNOWN_ISSUES.md)) still contain hardcoded neutral/opacity hex colors that can be moved to `NoxTheme.xaml` incrementally.

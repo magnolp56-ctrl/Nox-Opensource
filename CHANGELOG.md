@@ -1,12 +1,5 @@
 # CHANGELOG.md
 
-## Unreleased — public repository maintenance (30 December 2026)
-
-- Clarified download and quick-start instructions, added automatic Windows portable preview builds and a manually gated prerelease process.
-- Hardened repository secret scanning to omit matching secret values from CI logs; documented matching test results.
-- Added a concise project overview, contributor entry points and a separate [maintenance log](docs/MAINTENANCE_LOG.md).
-- Aligned current-state documentation with V8. The runtime package version is unchanged; signed setup, automatic in-app updates and fresh-profile release validation remain open.
-
 ## [0.8.0-connect-preview] — 2026-12-26 · V8.0 Windows-Vorschau
 
 - [Nox Connect](docs/NOX_CONNECT.md) ist als 18. Projekt eingebunden. Die Geräteansicht öffnet sich über Einstellungen, App-Launcher und Suche.
@@ -20,7 +13,7 @@
 - Diagnose, Einstellungen und Evolution zeigen Nox V7.0 und die technische Version. Die Vertragsversion bleibt `1.9.0`.
 - MCP-Server und Studio teilen sich den Katalog. Der Server prüft Sitzungszustand und Eingaben, verwendet das Gateway und unterstützt `resources/read` für die Diagnose. Der Client behandelt Protokollfehler als Fehlschläge.
 - Die Selbstanalyse läuft auf Anforderung und lässt sich abbrechen. Die Ansichten für Agenten und Evolution nutzen denselben Notfall-Stopp. Lokale Skills werden vor der Aktivierung geprüft.
-- [Abnahmestand](FINAL_AUDIT.md) und [Testbericht](TEST_REPORT.md) führen die verbleibenden Einschränkungen auf.
+- [Abnahmestand](docs/archive/FINAL_AUDIT.md) und [Testbericht](TEST_REPORT.md) führen die verbleibenden Einschränkungen auf.
 
 ## [0.6.2-agents] — 2026-12-25 (Gemini Helium — Runde 9: Master Agent, MTP, Skills, MCP Hub & Supervisor)
 
@@ -58,7 +51,7 @@
   - **`NoxContextEngine.cs`:** Explizite, entfernbare Kontextquellen mit `SecretRedactor`, Token-Schätzung, Budget-Abwurf und `PromptInjectionGuard`-Wrapping.
   - **`NoxResearchEngine.cs`:** `ResearchConfidence`-Klassifikation und `BuildHonestOfflineReport` (erfindet niemals Suchergebnisse oder Quellen).
   - **`UsageTracker.cs` & `AiProviderHub.cs`:** Tägliche Anfrage-, Token- und Kostensummen inkl. globaler Cloud-Tageslimits (lokale Modelle bleiben stets nutzbar).
-  - **`IntelligenceView` & `SettingsView → KI`:** Modellprofil-Auswahl, `Intelligentes Routing aktiv`, Verbrauchsanzeige und Hardware-Empfehlung (`7,78 GB RAM`).
+  - **`IntelligenceView` & `SettingsView → KI`:** Modellprofil-Auswahl, `Intelligentes Routing aktiv`, Verbrauchsanzeige und Hardware-Empfehlung (`8 GB RAM`).
 - **Sicherheit (`Nox.Security/PermissionBroker.cs`):** Striktes `Level5Restricted` (stets verweigert, selbst mit `userConfirmed = true`) sowie Session-Grants (`GrantForSession`, `RevokeSessionGrant`, `GetSessionGrants`).
 - **Tests & Verifikation:** 6 neue Unit-Tests (`V60BrowserAndIntelligenceTests.cs`, dummy-API-Key-Pattern bereinigt damit `verify-safety.ps1` `0` Warnungen meldet) → **`51 / 51` bestanden** (`40` Unit + `11` Integration), `verify-safety.ps1` `ExitCode 0`, `Nox.Recovery.exe --status` `ExitCode 0`.
 

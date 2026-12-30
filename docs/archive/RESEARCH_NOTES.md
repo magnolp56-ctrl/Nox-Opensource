@@ -9,7 +9,7 @@ Dokumentierte Recherchequellen und übernommene Prinzipien (ohne Kopie geschütz
   - **Konzentrische Geometrie:** Verschachtelte Eckenradien harmonisch aufeinander abstimmen (`24` Dock, `18` Cards, `12` Controls, `999` Pills).
   - **Dynamischer Kontrast & Lichtkanten:** Subtile Kantenbeleuchtung (`NoxRimBorderBrush`, `NoxVioletEdgeBrush`) statt aggressiver Neon-Rahmen.
   - **Bewegung mit Zweck:** Spring-basierte Reaktionen (`DampingRatio = 0.62`, kurze Perioden), jederzeit abschaltbar (`ReducedMotion` / `Performance`).
-- Übertragung auf Nox: Eigenständige dunkle Farbpalette (`#090A0E`, `#15171D`, `#343840`, `#BFC5CE`, `#76B8FF`, `#956BFF`), geometrisches Nox-Icon (`assets/nox-icon.ico`), 5 konsistente Visual Modes.
+- Übertragung auf Nox: Eigenständige dunkle Farbpalette (`#090A0E`, `#15171D`, `#343840`, `#BFC5CE`, `#76B8FF`, `#956BFF`), geometrisches Nox-Icon (`src/Nox.Desktop/Assets/nox-icon.ico`), 5 konsistente Visual Modes.
 
 ## 2. Microsoft Learn — Windows App SDK & WinUI 3
 - Quellen:
@@ -33,4 +33,4 @@ Dokumentierte Recherchequellen und übernommene Prinzipien (ohne Kopie geschütz
 
 ## 4. WebView2 Runtime (Vorbereitung Phase 6)
 - Quelle: https://learn.microsoft.com/microsoft-edge/webview2/
-- Status auf Testgerät: Evergreen Runtime `159.0.4402.78` bereits installiert; NuGet-Paket `Microsoft.Web.WebView2 1.0.4443.33` verfügbar.
+- Status auf Testgerät: Evergreen Runtime `159.x` bereits installiert; NuGet-Paket `Microsoft.Web.WebView2 1.0.4443.33` verfügbar.

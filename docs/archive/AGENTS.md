@@ -14,14 +14,14 @@ Dieses Dokument richtet sich an alle zukünftigen Entwicklungsagenten (Mensch & 
 4. Least Privilege: `Nox.Desktop` läuft als `asInvoker` (keine unnötigen Adminrechte).
 5. Autostart bleibt während der Testphase standardmäßig **aus**.
 6. API-Schlüssel und Zugangsdaten **niemals** in JSON, SQLite, Logs, Dokumentation oder Git speichern — ausschließlich im Betriebssystem-Schlüsselspeicher (`ICredentialStore` / Windows Credential Manager).
-7. Sicherheitsentscheidungen laufen deterministisch über `IPermissionBroker` (Level 0–4), niemals allein über ein Sprachmodell.
+7. Sicherheitsentscheidungen laufen deterministisch über `IPermissionBroker` (Level 0–5), niemals allein über ein Sprachmodell.
 8. Keine erfundenen Hardwarewerte, keine funktionslosen Platzhalter-Buttons, keine erfundenen Signaturen.
 
 ## Arbeitszyklus
 `ANALYZE -> PLAN -> IMPLEMENT -> BUILD -> TEST -> REVIEW -> FIX -> DOCUMENT -> COMMIT -> CONTINUE`
 
 ## Wichtige Toolchain-Hinweise
-- **OS:** Windows 11 Home (Build 22631), x64, 8 GB RAM, Intel Core i3-1115G4, Intel UHD Graphics.
+- **OS:** Windows 11 Home (x64), x64, 8 GB RAM, dual-core x64 CPU, integrated graphics.
 - **.NET SDK:** `11.0.101` (Ziel-TFM der Solution: **`net10.0` LTS** / **`net10.0-windows10.0.22621.0`**).
 - **Windows App SDK:** `2.7.2` (unpackaged, Runtime `2.7.2.0` lokal installiert).
 - **Hinweis zu `dotnet sln add`:** In .NET SDK `11.0.101` (deutsche Locale) wirft `dotnet sln add` beim zweiten Projekt in demselben Lösungsordner einer klassischen `.sln`-Datei fälschlich einen Duplikatfehler. Neue Projekte daher direkt sauber in `Nox.sln` eintragen (oder in Visual Studio Community 2026 hinzufügen).

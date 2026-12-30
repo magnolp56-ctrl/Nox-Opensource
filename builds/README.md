@@ -1,4 +1,3 @@
-# Nox Builds
+# Builds Directory
 
-Lokales Ausgabeverzeichnis für reproduzierbare Builds, Prüfsummen und spätere Releases.
-Binärdateien werden über `.gitignore` nicht im Git-Repository versioniert.
+Local output folder for reproducible build archives and checksums. Build artifacts are excluded from Git via `.gitignore`.

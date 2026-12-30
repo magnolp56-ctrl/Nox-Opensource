@@ -1,5 +1,18 @@
 # Build & Test Guide (`0.8.0-connect-preview`)
 
+# Quick Install (Per-User, No Admin)
+
+```powershell
+# Build, package, verify SHA-256, and install to %LOCALAPPDATA%\Programs\Nox
+.\scripts\install.ps1 -FromSource
+
+# Or via CMD wrapper
+scripts\install.cmd -FromSource
+
+# Uninstall (keeps %LOCALAPPDATA%\Nox unless -RemoveData is added)
+.\scripts\install.ps1 -Uninstall
+```
+
 ## Requirements
 
 - **Windows 11 (x64)**

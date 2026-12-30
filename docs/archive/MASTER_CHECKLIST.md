@@ -1,7 +1,5 @@
 # Nox V7.0 · Checkliste (`0.7.0-evolution`)
 
-> **Historical V7 record.** The measurements, checkmarks and conclusions below apply to the originally documented version only. For the current V8 preview, see [PROJECT_STATE.md](PROJECT_STATE.md), [TEST_REPORT.md](TEST_REPORT.md) and [docs/MAINTENANCE_LOG.md](docs/MAINTENANCE_LOG.md).
-
 **Status-Legende:** `VERIFIED` = implementiert + real ausgeführt/getestet · `IMPLEMENTED` = Code + Build vorhanden, interaktiver Live-Test offen · `PARTIAL` = funktionsfähige Teilumsetzung (Einschränkung dokumentiert) · `PLANNED` = Roadmap (noch nicht implementiert) · `BLOCKED` = durch OS-/Plattformgrenze blockiert · `FAILED` = fehlerhaft.
 
 ## Core & Architektur
@@ -39,7 +37,7 @@
 | ID | Komponente | Anforderung | Prio | Phase | Status | Nachweis | Test / Ergebnis | Einschränkungen | Nächste Aktion |
 |---|---|---|---|---|---|---|---|---|---|
 | DSK-01 | `Nox.Design` | V5.2 Signature Palette (`#08090C` → `#8B75FF`) | P1 | V5.2 | VERIFIED | `NoxDesignTokens.cs`, `NoxTheme.xaml` | `SignatureV52Tests` + `CoreTests` | — | Weitere Controls extrahieren |
-| DSK-02 | `Nox Wallpaper Engine` | 6× 1080p Presets + Custom Picker | P1 | V4.0 | VERIFIED | `assets/wallpapers/`, `NoxMaterialSystem.cs` | Live-Screenshots | Statische Bilder (Parallax offen) | Dezente Motion-Option (V5.3) |
+| DSK-02 | `Nox Wallpaper Engine` | 6× 1080p Presets + Custom Picker | P1 | V4.0 | VERIFIED | `src/Nox.Desktop/Assets/wallpapers/`, `NoxMaterialSystem.cs` | Live-Screenshots | Statische Bilder (Parallax offen) | Dezente Motion-Option (V5.3) |
 | DSK-03 | `Floating Dock 2.0` | Position, Größe, Auto-Hide, Drag-Reorder, Badges | P1 | V4.0 | VERIFIED | `MainWindow.xaml/.cs`, `NoxIconFactory.cs` | Live-Screenshots | Manuelles Reorder noch offen | Live-Badge-Counts (V5.3) |
 | DSK-04 | `Universal Search & Run` | Fuzzy DE/EN-Suche + `Nox Ausführen` (`Strg+Alt+R`) | P1 | V5.1–5.2 | VERIFIED | `NoxSearchEngine.cs`, `MainWindow.xaml.cs` | Unit-Tests + Live-Screenshots | — | Autorisierte Dateisuche direkt in Overlay |
 | DSK-05 | `Control Center 2.0` | Audio, WMI-Helligkeit, Netzwerk, Gaming, Profile, DND | P1 | V4.0–5.2 | VERIFIED | `MainWindow.xaml/.cs`, `WindowsBrightnessService.cs` | Live-Screenshot (`58 %` / `93 %`) | — | Audio-Ausgabegeräte-Dropdown |

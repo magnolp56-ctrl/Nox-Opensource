@@ -1,7 +1,5 @@
 # Nox V7.0 · Integrationsbericht vom 26. Dezember 2026
 
-> **Historical V7 record.** The measurements, checkmarks and conclusions below apply to the originally documented version only. For the current V8 preview, see [PROJECT_STATE.md](PROJECT_STATE.md), [TEST_REPORT.md](TEST_REPORT.md) and [docs/MAINTENANCE_LOG.md](docs/MAINTENANCE_LOG.md).
-
 **Gesamtstatus PARTIAL** · Das Hauptprojekt baut und startet als `0.7.0-evolution`. Die vollständige V7-Freigabe steht aus.
 
 ## Herkunft der Quellen
