@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "ms-dotnettools.csdevkit",
+    "ms-dotnettools.csharp",
+    "esbenp.prettier-vscode",
+    "yzhang.markdown-all-in-one",
+    "ms-vscode.powershell"
+  ]
+}

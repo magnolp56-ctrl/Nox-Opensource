@@ -1,0 +1,193 @@
+<ResourceDictionary
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- V5.2 Nox Signature Design Language — Kanonische Farbpalette -->
+  <Color x:Key="NoxObsidianColor">#FF08090C</Color>
+  <Color x:Key="NoxCarbonColor">#FF20242C</Color>
+  <Color x:Key="NoxTitaniumColor">#FF8993A3</Color>
+  <Color x:Key="NoxIceColor">#FFEAF4FF</Color>
+  <Color x:Key="NoxElectricBlueColor">#FF438CFF</Color>
+  <Color x:Key="NoxCyanColor">#FF6DDCFF</Color>
+  <Color x:Key="NoxVioletColor">#FF8B75FF</Color>
+
+  <!-- Kompatibilitäts-Aliases (V2–V5.1 Views bleiben vollständig konsistent) -->
+  <Color x:Key="NoxDeepBlackColor">#FF08090C</Color>
+  <Color x:Key="NoxGraphiteColor">#FF14171D</Color>
+  <Color x:Key="NoxSurfaceElevatedColor">#FF20242C</Color>
+  <Color x:Key="NoxDarkSilverColor">#FF2D323D</Color>
+  <Color x:Key="NoxSilverColor">#FFC4CBD6</Color>
+  <Color x:Key="NoxIceBlueColor">#FF6DDCFF</Color>
+  <Color x:Key="NoxVioletAccentColor">#FF8B75FF</Color>
+  <Color x:Key="NoxTextPrimaryColor">#FFEAF4FF</Color>
+  <Color x:Key="NoxTextMutedColor">#FF8993A3</Color>
+  <Color x:Key="NoxSuccessColor">#FF4FD1A5</Color>
+  <Color x:Key="NoxWarningColor">#FFF0B866</Color>
+  <Color x:Key="NoxErrorColor">#FFF27474</Color>
+
+  <!-- Brushes -->
+  <SolidColorBrush x:Key="NoxObsidianBrush" Color="{StaticResource NoxObsidianColor}" />
+  <SolidColorBrush x:Key="NoxCarbonBrush" Color="{StaticResource NoxCarbonColor}" />
+  <SolidColorBrush x:Key="NoxTitaniumBrush" Color="{StaticResource NoxTitaniumColor}" />
+  <SolidColorBrush x:Key="NoxElectricBlueBrush" Color="{StaticResource NoxElectricBlueColor}" />
+  <SolidColorBrush x:Key="NoxCyanBrush" Color="{StaticResource NoxCyanColor}" />
+  <SolidColorBrush x:Key="NoxDeepBlackBrush" Color="{StaticResource NoxDeepBlackColor}" />
+  <SolidColorBrush x:Key="NoxGraphiteBrush" Color="{StaticResource NoxGraphiteColor}" />
+  <SolidColorBrush x:Key="NoxSurfaceElevatedBrush" Color="{StaticResource NoxSurfaceElevatedColor}" />
+  <SolidColorBrush x:Key="NoxGlassCardBrush" Color="#C214171D" />
+  <SolidColorBrush x:Key="NoxGlassPillBrush" Color="#CC161A22" />
+  <SolidColorBrush x:Key="NoxGlassDockBrush" Color="#D4101319" />
+  <SolidColorBrush x:Key="NoxSystemBarBrush" Color="#BF08090C" />
+  <SolidColorBrush x:Key="NoxWindowChromeBrush" Color="#F0101319" />
+  <SolidColorBrush x:Key="NoxWindowTitleBarBrush" Color="#DC14171D" />
+  <SolidColorBrush x:Key="NoxDarkSilverBrush" Color="{StaticResource NoxDarkSilverColor}" />
+  <SolidColorBrush x:Key="NoxSilverBrush" Color="{StaticResource NoxSilverColor}" />
+  <SolidColorBrush x:Key="NoxIceBlueBrush" Color="{StaticResource NoxIceBlueColor}" />
+  <SolidColorBrush x:Key="NoxVioletAccentBrush" Color="{StaticResource NoxVioletAccentColor}" />
+  <SolidColorBrush x:Key="NoxTextPrimaryBrush" Color="{StaticResource NoxTextPrimaryColor}" />
+  <SolidColorBrush x:Key="NoxTextSecondaryBrush" Color="{StaticResource NoxSilverColor}" />
+  <SolidColorBrush x:Key="NoxTextMutedBrush" Color="{StaticResource NoxTextMutedColor}" />
+  <SolidColorBrush x:Key="NoxSuccessBrush" Color="{StaticResource NoxSuccessColor}" />
+  <SolidColorBrush x:Key="NoxWarningBrush" Color="{StaticResource NoxWarningColor}" />
+  <SolidColorBrush x:Key="NoxErrorBrush" Color="{StaticResource NoxErrorColor}" />
+
+  <!-- Signature Kantenbeleuchtung (Cyan/Electric Blue + dezenter Violet-KI-Akzent) -->
+  <LinearGradientBrush x:Key="NoxRimBorderBrush" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#52FFFFFF" Offset="0.0" />
+    <GradientStop Color="#228993A3" Offset="0.5" />
+    <GradientStop Color="#4C8B75FF" Offset="1.0" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="NoxDockRimBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#66EAF4FF" Offset="0.0" />
+    <GradientStop Color="#228993A3" Offset="0.45" />
+    <GradientStop Color="#3D8B75FF" Offset="1.0" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="NoxVioletEdgeBrush" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#998B75FF" Offset="0.0" />
+    <GradientStop Color="#7A438CFF" Offset="1.0" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="NoxHeroAccentBrush" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#30438CFF" Offset="0.0" />
+    <GradientStop Color="#248B75FF" Offset="0.55" />
+    <GradientStop Color="#1214171D" Offset="1.0" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="NoxAmbientBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#CC08090C" Offset="0.0" />
+    <GradientStop Color="#BF14171D" Offset="0.55" />
+    <GradientStop Color="#CC131122" Offset="1.0" />
+  </LinearGradientBrush>
+
+  <!-- Corner Radii -->
+  <CornerRadius x:Key="NoxRadiusCard">18</CornerRadius>
+  <CornerRadius x:Key="NoxRadiusDock">24</CornerRadius>
+  <CornerRadius x:Key="NoxRadiusControl">12</CornerRadius>
+  <CornerRadius x:Key="NoxRadiusPill">999</CornerRadius>
+
+  <!-- Shared Component Library Styles -->
+  <Style x:Key="NoxGlassCardStyle" TargetType="Border">
+    <Setter Property="Background" Value="{StaticResource NoxGlassCardBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource NoxRimBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource NoxRadiusCard}" />
+    <Setter Property="Padding" Value="18" />
+  </Style>
+
+  <Style x:Key="NoxAccentCardStyle" TargetType="Border">
+    <Setter Property="Background" Value="{StaticResource NoxHeroAccentBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource NoxVioletEdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource NoxRadiusCard}" />
+    <Setter Property="Padding" Value="20" />
+  </Style>
+
+  <Style x:Key="NoxBadgeStyle" TargetType="Border">
+    <Setter Property="Background" Value="#2A438CFF" />
+    <Setter Property="BorderBrush" Value="#556DDCFF" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource NoxRadiusPill}" />
+    <Setter Property="Padding" Value="10,3" />
+  </Style>
+
+  <Style x:Key="NoxPillButtonStyle" TargetType="Button">
+    <Setter Property="Background" Value="#24EAF4FF" />
+    <Setter Property="Foreground" Value="{StaticResource NoxTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="#368993A3" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource NoxRadiusControl}" />
+    <Setter Property="Padding" Value="13,7" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style x:Key="NoxPrimaryButtonStyle" TargetType="Button">
+    <Setter Property="Background" Value="#48438CFF" />
+    <Setter Property="Foreground" Value="{StaticResource NoxTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="#B06DDCFF" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource NoxRadiusControl}" />
+    <Setter Property="Padding" Value="15,8" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style x:Key="NoxSafetyExitButtonStyle" TargetType="Button">
+    <Setter Property="Background" Value="#2BF27474" />
+    <Setter Property="Foreground" Value="#FFFFC0C0" />
+    <Setter Property="BorderBrush" Value="#88F27474" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource NoxRadiusPill}" />
+    <Setter Property="Padding" Value="13,5" />
+    <Setter Property="FontSize" Value="11.5" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style x:Key="NoxSearchBoxStyle" TargetType="TextBox">
+    <Setter Property="Background" Value="#9908090C" />
+    <Setter Property="Foreground" Value="{StaticResource NoxTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="#448993A3" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="10,6" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+
+  <Style x:Key="NoxDockButtonStyle" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource NoxTextSecondaryBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="Width" Value="54" />
+    <Setter Property="Height" Value="50" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+
+  <!-- Typography -->
+  <Style x:Key="NoxHeroTitleStyle" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="34" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{StaticResource NoxTextPrimaryBrush}" />
+  </Style>
+
+  <Style x:Key="NoxSectionTitleStyle" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{StaticResource NoxTextPrimaryBrush}" />
+  </Style>
+
+  <Style x:Key="NoxLabelStyle" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{StaticResource NoxTextMutedBrush}" />
+  </Style>
+
+  <Style x:Key="NoxMetricValueStyle" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="24" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{StaticResource NoxTextPrimaryBrush}" />
+  </Style>
+
+</ResourceDictionary>

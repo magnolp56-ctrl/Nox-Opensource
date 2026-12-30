@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>Nox.Platform.Windows</RootNamespace>
+    <Description>Dokumentierte Windows-11-Integrationen für Nox: Telemetrie, Audio COM, Netzwerk, App-Katalog, Credential Manager, DPAPI, Tray, Hotkeys und Autostart.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nox.Contracts\Nox.Contracts.csproj" />
+    <ProjectReference Include="..\Nox.Core\Nox.Core.csproj" />
+    <ProjectReference Include="..\Nox.Security\Nox.Security.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" />
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" />
+    <PackageReference Include="System.Management" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Nox.Gaming</RootNamespace>
+    <Description>Sichere Nox-Gaming-Engine (Phase 7): Prozessbasierte Spielerkennung, Roblox/Custom-Profile, reversibler Gaming-Modus, echte Vorher/Nachher-Telemetrie.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nox.Contracts\Nox.Contracts.csproj" />
+    <ProjectReference Include="..\Nox.Core\Nox.Core.csproj" />
+  </ItemGroup>
+</Project>

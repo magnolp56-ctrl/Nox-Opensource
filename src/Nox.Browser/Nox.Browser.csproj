@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Nox.Browser</RootNamespace>
+    <Description>Sicherheits- und Verwaltungslogik für Nox Browser (Phase 6): URL-Normalisierung, Schema-Schutz, Tabs, Lesezeichen, Downloads und Isolationsrichtlinien.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nox.Contracts\Nox.Contracts.csproj" />
+    <ProjectReference Include="..\Nox.Security\Nox.Security.csproj" />
+  </ItemGroup>
+</Project>

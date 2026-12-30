@@ -1,0 +1,11 @@
+{
+  "skillId": "advanced-coding",
+  "name": "Nox Advanced Coding",
+  "description": "Präzise Softwareentwicklung, Architektur, Debugging, Refactoring & Tests.",
+  "version": "1.0.0",
+  "author": "Nox",
+  "category": "advanced-coding",
+  "dependencies": ["master-task-protocol"],
+  "maxPermissionHint": "Level2AuthorizedFileOrApp",
+  "containsExecutableCode": false
+}

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Nox.Intelligence</RootNamespace>
+    <Description>Zentraler Nox-Assistent: Strukturiertes Tool-System mit Berechtigungsprüfung, Streaming-Orchestrierung und Offline-Diagnosemodus.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nox.Contracts\Nox.Contracts.csproj" />
+    <ProjectReference Include="..\Nox.Core\Nox.Core.csproj" />
+    <ProjectReference Include="..\Nox.Security\Nox.Security.csproj" />
+    <ProjectReference Include="..\Nox.ApiHub\Nox.ApiHub.csproj" />
+  </ItemGroup>
+</Project>

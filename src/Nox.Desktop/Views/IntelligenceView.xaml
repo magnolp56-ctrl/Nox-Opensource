@@ -1,0 +1,172 @@
+<UserControl
+  x:Class="Nox.Desktop.Views.IntelligenceView"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Grid ColumnSpacing="12" MaxWidth="1500" HorizontalAlignment="Stretch">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="196" />
+      <ColumnDefinition Width="1.7*" />
+      <ColumnDefinition Width="0.92*" />
+    </Grid.ColumnDefinitions>
+
+    <!-- Links: Persistente Gesprächsverläufe -->
+    <Border Grid.Column="0" Style="{StaticResource NoxGlassCardStyle}" Padding="14">
+      <Grid RowSpacing="10">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="Gespräche" Style="{StaticResource NoxSectionTitleStyle}" FontSize="14" />
+        <Button Grid.Row="1" Style="{StaticResource NoxPrimaryButtonStyle}" HorizontalAlignment="Stretch" Padding="10,6" Click="OnClearChatClick" Content="+ Neues Gespräch" />
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="ConversationsPanel" Spacing="5" />
+        </ScrollViewer>
+      </Grid>
+    </Border>
+
+    <!-- Mitte: Nox KI Chat -->
+    <Border Grid.Column="1" Style="{StaticResource NoxGlassCardStyle}">
+      <Grid RowSpacing="10">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Spacing="5">
+          <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Nox KI" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource NoxTextPrimaryBrush}" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5" HorizontalAlignment="Right" VerticalAlignment="Center">
+              <ToggleButton x:Name="TempChatToggle" Content="Ohne Gedächtnis" Padding="9,4" FontSize="11" CornerRadius="999" ToolTipService.ToolTip="Temporäres Gespräch (wird weder gespeichert noch mit Gedächtnis verknüpft)" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="9,4" FontSize="11" Click="OnSpeakLastReplyClick" Content="Vorlesen" ToolTipService.ToolTip="Letzte Nox-Antwort lokal vorlesen" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="9,4" FontSize="11" Click="OnOpenVoiceOverlayClick" Content="Nox Voice" ToolTipService.ToolTip="Kompaktes Sprachfenster öffnen (Push-to-Talk)" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="9,4" FontSize="11" Click="OnOpenAgentsWorkspaceClick" Content="Agents" ToolTipService.ToolTip="Nox Agent Workspace, Skills, MCP &amp; Approvals öffnen" />
+            </StackPanel>
+          </Grid>
+          <TextBlock x:Name="ActiveAssistantInfoText" Text="Lokal bereit — kein API-Schlüssel erforderlich" FontSize="11.5" Foreground="{StaticResource NoxIceBlueBrush}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+          <StackPanel Orientation="Horizontal" Spacing="4">
+            <Button Style="{StaticResource NoxPillButtonStyle}" Padding="7,3" FontSize="10.5" Click="OnChipClick" Tag="Wie ist mein Systemstatus?" Content="System" />
+            <Button Style="{StaticResource NoxPillButtonStyle}" Padding="7,3" FontSize="10.5" Click="OnChipClick" Tag="Ressourcenanalyse durchführen" Content="Ressourcen" />
+            <Button Style="{StaticResource NoxPillButtonStyle}" Padding="7,3" FontSize="10.5" Click="OnChipClick" Tag="Laufende Prozesse anzeigen" Content="Prozesse" />
+            <Button Style="{StaticResource NoxPillButtonStyle}" Padding="7,3" FontSize="10.5" Click="OnChipClick" Tag="Nox Eigendiagnose" Content="Diagnose" />
+            <Button Style="{StaticResource NoxPillButtonStyle}" Padding="7,3" FontSize="10.5" Click="OnChipClick" Tag="Zeige Fehlerprotokolle" Content="Logs" />
+            <Button Style="{StaticResource NoxPillButtonStyle}" Padding="7,3" FontSize="10.5" Click="OnChipClick" Tag="Dateien suchen" Content="Dateien" />
+            <Button Style="{StaticResource NoxPillButtonStyle}" Padding="7,3" FontSize="10.5" Click="OnChipClick" Tag="Welche Apps sind installiert?" Content="Apps" />
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="ChatScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="ChatMessagesPanel" Spacing="10" Padding="0,0,6,6" />
+        </ScrollViewer>
+
+        <Grid Grid.Row="3" ColumnSpacing="8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <Button x:Name="MicBtn" Grid.Column="0" Style="{StaticResource NoxPillButtonStyle}" Padding="10,9" Click="OnMicPushToTalkClick" ToolTipService.ToolTip="Push-to-Talk (Spracheingabe)">
+            <FontIcon Glyph="&#xE720;" FontSize="15" Foreground="{StaticResource NoxIceBlueBrush}" />
+          </Button>
+          <TextBox
+            x:Name="ChatInputBox"
+            Grid.Column="1"
+            PlaceholderText="Nachricht an Nox schreiben …"
+            CornerRadius="14"
+            Padding="12,10"
+            Background="#9910131A"
+            BorderBrush="#4476B8FF"
+            KeyDown="OnChatInputKeyDown" />
+          <Button x:Name="SendButton" Grid.Column="2" Style="{StaticResource NoxPrimaryButtonStyle}" Click="OnSendClick" Content="Senden" />
+          <Button x:Name="StopButton" Grid.Column="3" Style="{StaticResource NoxPillButtonStyle}" Click="OnStopClick" Content="Stopp" IsEnabled="False" />
+        </Grid>
+      </Grid>
+    </Border>
+
+    <!-- Rechts: Nox API Hub -->
+    <Border Grid.Column="2" Style="{StaticResource NoxGlassCardStyle}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="9">
+          <TextBlock Text="Nox API Hub" Style="{StaticResource NoxSectionTitleStyle}" />
+          <TextBlock Text="Endpunkt-basierte Erkennung · AllowAutoRedirect=false · Keys nur im Windows Credential Manager." FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" TextWrapping="Wrap" />
+
+          <TextBlock Text="Datenschutz- &amp; KI-Modus" Style="{StaticResource NoxLabelStyle}" />
+          <ComboBox x:Name="PrivacyCombo" HorizontalAlignment="Stretch" SelectionChanged="OnPrivacyOrNetworkChanged">
+            <ComboBoxItem Content="LocalFirst" Tag="LocalFirst" />
+            <ComboBoxItem Content="Hybrid" Tag="Hybrid" />
+            <ComboBoxItem Content="Cloud" Tag="Cloud" />
+            <ComboBoxItem Content="OfflineNoApi" Tag="OfflineNoApi" />
+          </ComboBox>
+
+          <TextBlock Text="Nox Modellprofil (Routing-Vorgabe)" Style="{StaticResource NoxLabelStyle}" />
+          <ComboBox x:Name="ModelProfileCombo" HorizontalAlignment="Stretch" SelectionChanged="OnModelProfileChanged">
+            <ComboBoxItem Content="Nox Fast (kurz &amp; schnell)" Tag="NoxFast" />
+            <ComboBoxItem Content="Nox Balanced (Alltag)" Tag="NoxBalanced" />
+            <ComboBoxItem Content="Nox Advanced (Code &amp; Analyse)" Tag="NoxAdvanced" />
+            <ComboBoxItem Content="Nox Max (komplexe Aufgaben)" Tag="NoxMax" />
+            <ComboBoxItem Content="Nox Local (nur lokal)" Tag="NoxLocal" />
+            <ComboBoxItem Content="Nox Research (Quellenfokus)" Tag="NoxResearch" />
+          </ComboBox>
+          <CheckBox x:Name="AutoRoutingCheck" Content="Intelligentes Routing aktiv" Foreground="{StaticResource NoxTextSecondaryBrush}" Checked="OnAutoRoutingChanged" Unchecked="OnAutoRoutingChanged" />
+
+          <TextBlock Text="Netzwerkmodus" Style="{StaticResource NoxLabelStyle}" />
+          <ComboBox x:Name="NetworkCombo" HorizontalAlignment="Stretch" SelectionChanged="OnPrivacyOrNetworkChanged">
+            <ComboBoxItem Content="LocalNetwork (Standard)" Tag="LocalNetwork" />
+            <ComboBoxItem Content="Offline" Tag="Offline" />
+            <ComboBoxItem Content="AllowApprovedCloud" Tag="AllowApprovedCloud" />
+          </ComboBox>
+
+          <TextBlock Text="Persönlichkeitsprofil" Style="{StaticResource NoxLabelStyle}" />
+          <ComboBox x:Name="PersonalityProfileCombo" HorizontalAlignment="Stretch" SelectionChanged="OnPersonalityProfileChanged">
+            <ComboBoxItem Content="Nox Standard" Tag="Standard" />
+            <ComboBoxItem Content="Nox Professional" Tag="Professional" />
+            <ComboBoxItem Content="Nox Developer" Tag="Developer" />
+            <ComboBoxItem Content="Nox Casual" Tag="Casual" />
+            <ComboBoxItem Content="Nox Concise" Tag="Concise" />
+            <ComboBoxItem Content="Nox Research" Tag="Research" />
+            <ComboBoxItem Content="Nox Custom" Tag="Custom" />
+          </ComboBox>
+          <TextBlock Text="Stilhinweis / Zusatz" Style="{StaticResource NoxLabelStyle}" />
+          <TextBox x:Name="PersonalityBox" CornerRadius="10" TextWrapping="Wrap" MaxHeight="64" />
+
+          <Rectangle Height="1" Fill="#22FFFFFF" Margin="0,2" />
+
+          <TextBlock Text="Provider" Style="{StaticResource NoxLabelStyle}" />
+          <ComboBox x:Name="ProviderCombo" HorizontalAlignment="Stretch" SelectionChanged="OnProviderSelectionChanged" />
+          <CheckBox x:Name="ProviderEnabledCheck" Content="Provider aktiviert" Foreground="{StaticResource NoxTextSecondaryBrush}" />
+
+          <TextBlock Text="Endpunkt-URL" Style="{StaticResource NoxLabelStyle}" />
+          <TextBox x:Name="EndpointBox" PlaceholderText="https://..." CornerRadius="10" />
+
+          <TextBlock Text="Modell" Style="{StaticResource NoxLabelStyle}" />
+          <TextBox x:Name="ModelBox" PlaceholderText="z. B. qwen2.5:3b" CornerRadius="10" />
+
+          <TextBlock Text="API-Schlüssel (Credential Manager)" Style="{StaticResource NoxLabelStyle}" />
+          <PasswordBox x:Name="ApiKeyBox" PlaceholderText="Leer lassen für lokale Provider" CornerRadius="10" />
+          <TextBlock x:Name="KeyStatusText" Text="" FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" TextWrapping="Wrap" />
+
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Button Style="{StaticResource NoxPrimaryButtonStyle}" Click="OnSaveProviderClick" Content="Speichern" Padding="10,5" FontSize="12" />
+            <Button Style="{StaticResource NoxPillButtonStyle}" Click="OnTestProviderClick" Content="Testen" Padding="10,5" FontSize="12" />
+            <Button Style="{StaticResource NoxPillButtonStyle}" Click="OnDeleteKeyClick" Content="Key löschen" Padding="9,5" FontSize="12" />
+          </StackPanel>
+
+          <TextBlock x:Name="ProviderStatusText" Text="" FontSize="11" TextWrapping="Wrap" Foreground="{StaticResource NoxIceBlueBrush}" />
+          <ComboBox x:Name="DiscoveredModelsCombo" HorizontalAlignment="Stretch" Visibility="Collapsed" SelectionChanged="OnDiscoveredModelSelected" PlaceholderText="Erkanntes Modell …" />
+          <TextBlock x:Name="UsageText" Text="Token heute: 0 / 0" FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</UserControl>

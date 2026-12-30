@@ -1,0 +1,11 @@
+{
+  "skillId": "master-task-protocol",
+  "name": "Master Task Protocol (MTP)",
+  "description": "Strukturierter 10-Phasen-Arbeitszyklus für komplexe Nox-Aufgaben.",
+  "version": "1.0.0",
+  "author": "Nox",
+  "category": "core",
+  "dependencies": [],
+  "maxPermissionHint": "Level0ReadInfo",
+  "containsExecutableCode": false
+}

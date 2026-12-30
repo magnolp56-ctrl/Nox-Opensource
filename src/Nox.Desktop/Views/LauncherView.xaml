@@ -1,0 +1,52 @@
+<UserControl
+  x:Class="Nox.Desktop.Views.LauncherView"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Grid RowSpacing="16" MaxWidth="1280" HorizontalAlignment="Stretch">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <Border Grid.Row="0" Style="{StaticResource NoxAccentCardStyle}">
+      <StackPanel Spacing="12">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0">
+            <TextBlock Text="App-Launcher &amp; Universelle Suche" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource NoxTextPrimaryBrush}" />
+            <TextBlock x:Name="CountText" Text="Lade installierte Windows-Anwendungen …" FontSize="12" Foreground="{StaticResource NoxTextMutedBrush}" />
+          </StackPanel>
+          <Button Grid.Column="1" Style="{StaticResource NoxPillButtonStyle}" Click="OnRefreshAppsClick" Content="Neu einlesen" />
+        </Grid>
+
+        <TextBox
+          x:Name="SearchBox"
+          PlaceholderText="Apps, Systemwerkzeuge oder Nox-Bereiche suchen …"
+          FontSize="15"
+          Padding="14,10"
+          CornerRadius="14"
+          Background="#AA10131A"
+          BorderBrush="#5576B8FF"
+          TextChanged="OnSearchTextChanged"
+          KeyDown="OnSearchKeyDown" />
+      </StackPanel>
+    </Border>
+
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+      <Button Style="{StaticResource NoxPillButtonStyle}" Click="OnFilterClick" Tag="" Content="Alle" />
+      <Button Style="{StaticResource NoxPillButtonStyle}" Click="OnFilterClick" Tag="Nox" Content="Nox-Bereiche" />
+      <Button Style="{StaticResource NoxPillButtonStyle}" Click="OnFilterClick" Tag="Windows" Content="Windows-System" />
+      <Button Style="{StaticResource NoxPillButtonStyle}" Click="OnFilterClick" Tag="Startmenü" Content="Startmenü-Apps" />
+      <Button Style="{StaticResource NoxPillButtonStyle}" Click="OnFilterClick" Tag="Favoriten" Content="Favoriten ★" />
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+      <StackPanel x:Name="AppsListPanel" Spacing="8" Padding="0,0,6,12" />
+    </ScrollViewer>
+  </Grid>
+</UserControl>

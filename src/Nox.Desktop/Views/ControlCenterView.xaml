@@ -1,0 +1,118 @@
+<UserControl
+  x:Class="Nox.Desktop.Views.ControlCenterView"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4,0,4,12">
+    <StackPanel Spacing="16" MaxWidth="1360" HorizontalAlignment="Stretch">
+      <TextBlock Text="Kontrollzentrum" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource NoxTextPrimaryBrush}" />
+
+      <Grid ColumnSpacing="14" RowSpacing="14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Audio -->
+        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource NoxGlassCardStyle}">
+          <StackPanel Spacing="12">
+            <Grid>
+              <TextBlock Text="Audio &amp; Lautstärke" Style="{StaticResource NoxSectionTitleStyle}" />
+              <TextBlock x:Name="VolumeValueText" Text="-- %" HorizontalAlignment="Right" Foreground="{StaticResource NoxIceBlueBrush}" FontWeight="SemiBold" />
+            </Grid>
+            <Slider x:Name="VolumeSlider" Minimum="0" Maximum="100" ValueChanged="OnVolumeSliderChanged" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button x:Name="MuteButton" Style="{StaticResource NoxPillButtonStyle}" Click="OnToggleMuteClick" Content="Stummschalten" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Click="OnOpenSoundSettingsClick" Content="Windows-Sound" />
+            </StackPanel>
+            <TextBlock x:Name="AudioStatusText" Text="Lade Audiogeräte …" FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" TextWrapping="Wrap" />
+            <StackPanel x:Name="AudioDevicesPanel" Spacing="4" />
+          </StackPanel>
+        </Border>
+
+        <!-- Netzwerk, Display & DPI -->
+        <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource NoxGlassCardStyle}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Netzwerk, Anzeige &amp; DPI" Style="{StaticResource NoxSectionTitleStyle}" />
+            <TextBlock x:Name="NetworkSummaryText" Text="Prüfe Netzwerkstatus …" FontSize="14" Foreground="{StaticResource NoxTextPrimaryBrush}" />
+            <TextBlock x:Name="NetworkDetailText" Text="" FontSize="12" Foreground="{StaticResource NoxTextMutedBrush}" TextWrapping="Wrap" />
+            <TextBlock x:Name="DisplayInfoText" Text="Display: —" FontSize="12" Foreground="{StaticResource NoxIceBlueBrush}" />
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+              <Button Style="{StaticResource NoxPillButtonStyle}" Click="OnOpenWifiSettingsClick" Content="WLAN" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Click="OnOpenBluetoothSettingsClick" Content="Bluetooth" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Click="OnOpenDisplaySettingsClick" Content="Helligkeit / Anzeige" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Designmodus & Leistungsprofil -->
+        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource NoxGlassCardStyle}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Designmodus &amp; Adaptive Profile" Style="{StaticResource NoxSectionTitleStyle}" />
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnVisualModeClick" Tag="Minimal" Content="Minimal" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnVisualModeClick" Tag="Premium" Content="Premium" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnVisualModeClick" Tag="Glass" Content="Glass" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnVisualModeClick" Tag="Performance" Content="Performance" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnVisualModeClick" Tag="Custom" Content="Custom" />
+            </StackPanel>
+            <TextBlock x:Name="MaterialStatusText" Text="Material: --" FontSize="12" Foreground="{StaticResource NoxIceBlueBrush}" />
+
+            <TextBlock Text="Leistungsprofil (Adaptiv)" Style="{StaticResource NoxLabelStyle}" />
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnPerfProfileClick" Tag="Eco" Content="Eco" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnPerfProfileClick" Tag="Balanced" Content="Balanced" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnPerfProfileClick" Tag="Premium" Content="Premium" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnPerfProfileClick" Tag="Gaming" Content="Gaming" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnPerfProfileClick" Tag="Custom" Content="Custom" />
+            </StackPanel>
+            <TextBlock x:Name="PerfRecommendationText" Text="" FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+
+        <!-- Energieprofile & KI-Modus -->
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource NoxGlassCardStyle}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Windows-Energieprofile &amp; KI-Modus" Style="{StaticResource NoxSectionTitleStyle}" />
+            <StackPanel x:Name="PowerSchemesPanel" Orientation="Horizontal" Spacing="6" />
+            <TextBlock Text="KI-Datenschutzmodus" Style="{StaticResource NoxLabelStyle}" Margin="0,4,0,0" />
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnPrivacyModeClick" Tag="LocalFirst" Content="Local First" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnPrivacyModeClick" Tag="Hybrid" Content="Hybrid" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnPrivacyModeClick" Tag="Cloud" Content="Cloud" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnPrivacyModeClick" Tag="OfflineNoApi" Content="Ohne API" />
+            </StackPanel>
+            <TextBlock x:Name="AiModeDetailText" Text="" FontSize="12" Foreground="{StaticResource NoxTextSecondaryBrush}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnShellModeClick" Tag="App" Content="App Mode" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnShellModeClick" Tag="Desktop" Content="Desktop Mode" />
+              <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="12" Click="OnOpenPowerSettingsClick" Content="Windows-Energie" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Hardware-Telemetrie -->
+        <Border Grid.Row="2" Grid.ColumnSpan="2" Style="{StaticResource NoxGlassCardStyle}">
+          <StackPanel Spacing="8">
+            <TextBlock Text="Hardware-Telemetrie (Live-Messwerte inkl. GPU Engine)" Style="{StaticResource NoxSectionTitleStyle}" />
+            <TextBlock x:Name="HardwareDetailsText" Text="Lese Hardware-Daten …" FontSize="13" LineHeight="22" Foreground="{StaticResource NoxTextSecondaryBrush}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+
+        <!-- Top Prozesse -->
+        <Border Grid.Row="3" Grid.ColumnSpan="2" Style="{StaticResource NoxGlassCardStyle}">
+          <StackPanel Spacing="8">
+            <TextBlock Text="Laufende Top-Prozesse (nach RAM — nur lesen)" Style="{StaticResource NoxSectionTitleStyle}" />
+            <StackPanel x:Name="ProcessesPanel" Spacing="4" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

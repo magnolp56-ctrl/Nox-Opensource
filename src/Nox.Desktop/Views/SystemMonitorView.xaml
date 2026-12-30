@@ -1,0 +1,94 @@
+<UserControl
+  x:Class="Nox.Desktop.Views.SystemMonitorView"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Grid RowSpacing="12">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Kopfbereich -->
+    <Grid Grid.Row="0">
+      <StackPanel>
+        <TextBlock Text="Nox System Monitor" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource NoxTextPrimaryBrush}" />
+        <TextBlock x:Name="HardwareSummaryText" Text="Echte Hardware-Telemetrie wird geladen …" FontSize="11.5" Foreground="{StaticResource NoxIceBlueBrush}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="11" Click="OnRefreshClick" Content="Aktualisieren" />
+        <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="11" Click="OnOpenTaskMgrFallbackClick" Content="Fallback: Task-Manager" />
+      </StackPanel>
+    </Grid>
+
+    <!-- Live-Karten + animierte Sparkline-Diagramme -->
+    <Grid Grid.Row="1" ColumnSpacing="10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <Border Grid.Column="0" Style="{StaticResource NoxGlassCardStyle}" Padding="12">
+        <StackPanel Spacing="6">
+          <TextBlock Text="CPU" FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" />
+          <TextBlock x:Name="CpuValueText" Text="--%" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource NoxIceBlueBrush}" />
+          <Canvas x:Name="CpuChartCanvas" Height="42" Background="#33080A12" />
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Column="1" Style="{StaticResource NoxGlassCardStyle}" Padding="12">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Arbeitsspeicher" FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" />
+          <TextBlock x:Name="RamValueText" Text="--%" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource NoxVioletAccentBrush}" />
+          <Canvas x:Name="RamChartCanvas" Height="42" Background="#33080A12" />
+          <TextBlock x:Name="RamDetailText" FontSize="10" Foreground="{StaticResource NoxTextMutedBrush}" />
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Column="2" Style="{StaticResource NoxGlassCardStyle}" Padding="12">
+        <StackPanel Spacing="6">
+          <TextBlock Text="GPU" FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" />
+          <TextBlock x:Name="GpuValueText" Text="—" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource NoxSuccessBrush}" />
+          <Canvas x:Name="GpuChartCanvas" Height="42" Background="#33080A12" />
+          <TextBlock x:Name="GpuDetailText" FontSize="10" Foreground="{StaticResource NoxTextMutedBrush}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Column="3" Style="{StaticResource NoxGlassCardStyle}" Padding="12">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Netzwerk &amp; Akku" FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" />
+          <TextBlock x:Name="NetRateText" Text="↓ 0 KB/s" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource NoxTextPrimaryBrush}" />
+          <TextBlock x:Name="NetTxText" Text="↑ 0 KB/s" FontSize="12" Foreground="{StaticResource NoxIceBlueBrush}" />
+          <TextBlock x:Name="BatteryDiskText" FontSize="10.5" Foreground="{StaticResource NoxTextSecondaryBrush}" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- Prozess-Tabelle mit Schutz kritischer Windows-Prozesse -->
+    <Border Grid.Row="2" Style="{StaticResource NoxGlassCardStyle}" Padding="12">
+      <Grid RowSpacing="8">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" ColumnSpacing="10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="Laufende Prozesse (sortiert nach RAM)" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+          <TextBox x:Name="ProcessSearchBox" Grid.Column="1" PlaceholderText="Prozess suchen …" FontSize="12" Padding="10,4" MaxWidth="260" HorizontalAlignment="Right" TextChanged="OnProcessSearchChanged" />
+          <TextBlock x:Name="ProcessCountText" Grid.Column="2" FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" VerticalAlignment="Center" />
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="ProcessesPanel" Spacing="3" />
+        </ScrollViewer>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Nox.Security</RootNamespace>
+    <Description>Sicherheitsmodell für Nox: Permission Broker (Level 0–4), PathGuard, SecretRedactor, InputValidator und Prompt-Injection-Schutz.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nox.Contracts\Nox.Contracts.csproj" />
+  </ItemGroup>
+</Project>

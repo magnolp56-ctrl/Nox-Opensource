@@ -1,0 +1,65 @@
+<UserControl
+  x:Class="Nox.Desktop.Views.NotesView"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid ColumnSpacing="10">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="225" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <Border Grid.Column="0" Style="{StaticResource NoxGlassCardStyle}" Padding="10">
+      <Grid RowSpacing="8">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="Nox Notes" FontSize="16" FontWeight="SemiBold" />
+        <Button Grid.Row="1" Style="{StaticResource NoxPrimaryButtonStyle}" HorizontalAlignment="Stretch" Padding="8,5" FontSize="11" Click="OnNewNoteClick" Content="+ Neue Notiz" />
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="NotesListPanel" Spacing="4" />
+        </ScrollViewer>
+        <Button Grid.Row="3" Style="{StaticResource NoxPillButtonStyle}" HorizontalAlignment="Stretch" Padding="8,4" FontSize="10.5" Click="OnOpenStandaloneClick" Content="Als Standalone-App öffnen" />
+      </Grid>
+    </Border>
+
+    <Border Grid.Column="1" Style="{StaticResource NoxGlassCardStyle}" Padding="14">
+      <Grid RowSpacing="8">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" ColumnSpacing="8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBox x:Name="NoteTitleBox" Grid.Column="0" FontSize="15" FontWeight="SemiBold" Background="Transparent" BorderThickness="0" PlaceholderText="Titel der Notiz …" TextChanged="OnContentChanged" />
+          <Button Grid.Column="1" Style="{StaticResource NoxPrimaryButtonStyle}" Padding="12,5" FontSize="11" Click="OnSaveClick" Content="Speichern" />
+          <Button Grid.Column="2" Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="11" Click="OnDeleteClick" Content="Löschen" Foreground="#FFFFA8A8" />
+        </Grid>
+
+        <TextBox
+          x:Name="NoteBodyBox"
+          Grid.Row="1"
+          AcceptsReturn="True"
+          TextWrapping="Wrap"
+          Background="#660A0C12"
+          BorderBrush="#26FFFFFF"
+          CornerRadius="12"
+          Padding="12"
+          FontSize="13"
+          FontFamily="Cascadia Mono, Segoe UI"
+          PlaceholderText="Markdown oder Notizen eingeben …"
+          TextChanged="OnContentChanged" />
+
+        <TextBlock x:Name="NoteStatusText" Grid.Row="2" FontSize="10.5" Foreground="{StaticResource NoxTextMutedBrush}" Text="Lokal gespeichert (Autosave aktiv)" />
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

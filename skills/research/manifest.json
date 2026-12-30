@@ -1,0 +1,11 @@
+{
+  "skillId": "research",
+  "name": "Nox Research",
+  "description": "Quellenorientierte technische Recherche & Faktenprüfung.",
+  "version": "1.0.0",
+  "author": "Nox",
+  "category": "research",
+  "dependencies": ["master-task-protocol"],
+  "maxPermissionHint": "Level0ReadInfo",
+  "containsExecutableCode": false
+}

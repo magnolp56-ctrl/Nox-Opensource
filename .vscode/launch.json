@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Nox.Desktop (Debug)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Nox: Build (Debug)",
+      "program": "${workspaceFolder}/src/Nox.Desktop/bin/x64/Debug/net10.0-windows10.0.22621.0/win-x64/Nox.exe",
+      "cwd": "${workspaceFolder}/src/Nox.Desktop",
+      "console": "internalConsole"
+    },
+    {
+      "name": "Nox.Recovery (Status)",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/Nox.Recovery/bin/Debug/net10.0-windows10.0.22621.0/Nox.Recovery.exe",
+      "args": ["--status"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

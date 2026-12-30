@@ -1,0 +1,11 @@
+{
+  "skillId": "system-engineering",
+  "name": "Nox System Engineering",
+  "description": "Windows-11-Diagnose, Ressourcenanalyse & sichere Integration.",
+  "version": "1.0.0",
+  "author": "Nox",
+  "category": "system-engineering",
+  "dependencies": ["master-task-protocol"],
+  "maxPermissionHint": "Level0ReadInfo",
+  "containsExecutableCode": false
+}

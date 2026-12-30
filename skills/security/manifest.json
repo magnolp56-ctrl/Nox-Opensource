@@ -1,0 +1,11 @@
+{
+  "skillId": "security",
+  "name": "Nox Security Audit",
+  "description": "Defensive Sicherheitsanalyse, Threat Modeling & Prompt-Injection-Schutz.",
+  "version": "1.0.0",
+  "author": "Nox",
+  "category": "security",
+  "dependencies": ["master-task-protocol"],
+  "maxPermissionHint": "Level0ReadInfo",
+  "containsExecutableCode": false
+}

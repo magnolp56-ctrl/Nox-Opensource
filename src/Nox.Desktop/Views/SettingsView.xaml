@@ -1,0 +1,38 @@
+<UserControl
+  x:Class="Nox.Desktop.Views.SettingsView"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Grid ColumnSpacing="14" MaxWidth="1400" HorizontalAlignment="Stretch">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="236" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <!-- Suchbare Kategorien-Sidebar (22 Kategorien) -->
+    <Border Grid.Column="0" Style="{StaticResource NoxGlassCardStyle}" Padding="10">
+      <Grid RowSpacing="8">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBox
+          x:Name="CategorySearchBox"
+          Grid.Row="0"
+          Style="{StaticResource NoxSearchBoxStyle}"
+          PlaceholderText="Einstellung suchen …"
+          TextChanged="OnCategorySearchChanged" />
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="CategoriesPanel" Spacing="3" />
+        </ScrollViewer>
+      </Grid>
+    </Border>
+
+    <!-- Aktive Kategorie -->
+    <Border Grid.Column="1" Style="{StaticResource NoxGlassCardStyle}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="SettingsContentPanel" Spacing="13" Padding="0,0,8,8" />
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</UserControl>

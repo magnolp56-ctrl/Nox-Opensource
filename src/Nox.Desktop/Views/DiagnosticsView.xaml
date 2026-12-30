@@ -1,0 +1,34 @@
+<UserControl
+  x:Class="Nox.Desktop.Views.DiagnosticsView"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid RowSpacing="10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <Grid Grid.Row="0">
+      <StackPanel>
+        <TextBlock Text="Nox Diagnose &amp; Logs" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock x:Name="StatusSummaryText" FontSize="11.5" Foreground="{StaticResource NoxIceBlueBrush}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="11" Click="OnRunNetDiagClick" Content="Netzwerktest" />
+        <Button Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" FontSize="11" Click="OnRefreshClick" Content="Aktualisieren" />
+        <Button Style="{StaticResource NoxPrimaryButtonStyle}" Padding="10,5" FontSize="11" Click="OnLaunchRecoveryClick" Content="Recovery öffnen" />
+      </StackPanel>
+    </Grid>
+
+    <Border Grid.Row="1" Style="{StaticResource NoxGlassCardStyle}" Padding="12">
+      <TextBlock x:Name="ChecksText" FontSize="11.5" Foreground="{StaticResource NoxTextSecondaryBrush}" TextWrapping="Wrap" />
+    </Border>
+
+    <Border Grid.Row="2" Style="{StaticResource NoxGlassCardStyle}" Padding="12">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <TextBox x:Name="LogBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Background="Transparent" BorderThickness="0" FontFamily="Consolas" FontSize="11" />
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</UserControl>

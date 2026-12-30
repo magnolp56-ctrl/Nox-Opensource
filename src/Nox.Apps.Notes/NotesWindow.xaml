@@ -1,0 +1,81 @@
+<Window
+  x:Class="Nox.Apps.Notes.NotesWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="Nox Notes — SDK V1">
+
+  <Grid Background="{StaticResource NoxAmbientBackgroundBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="48" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <Border Grid.Row="0" Background="#AA101219" BorderBrush="#22FFFFFF" BorderThickness="0,0,0,1" Padding="18,0">
+      <Grid>
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <TextBlock Text="Nox Notes" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource NoxTextPrimaryBrush}" />
+          <Border Background="#22956BFF" BorderBrush="#66956BFF" BorderThickness="1" CornerRadius="999" Padding="8,2">
+            <TextBlock Text="SDK V1 · STANDALONE" FontSize="10" Foreground="{StaticResource NoxIceBlueBrush}" />
+          </Border>
+        </StackPanel>
+        <TextBlock x:Name="StorageHintText" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" />
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" Margin="16" ColumnSpacing="14">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="290" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <Border Grid.Column="0" Style="{StaticResource NoxGlassCardStyle}" Padding="14">
+        <Grid RowSpacing="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Button Grid.Row="0" Style="{StaticResource NoxPrimaryButtonStyle}" HorizontalAlignment="Stretch" Click="OnNewNoteClick" Content="+ Neue Notiz" />
+          <TextBox Grid.Row="1" x:Name="SearchBox" PlaceholderText="Notizen suchen …" CornerRadius="10" TextChanged="OnSearchChanged" />
+          <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="NotesListPanel" Spacing="6" />
+          </ScrollViewer>
+        </Grid>
+      </Border>
+
+      <Border Grid.Column="1" Style="{StaticResource NoxGlassCardStyle}">
+        <Grid RowSpacing="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBox x:Name="TitleBox" Grid.Row="0" PlaceholderText="Titel der Notiz" FontSize="18" FontWeight="SemiBold" CornerRadius="10" />
+          <Grid Grid.Row="1" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="180" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="TagBox" Grid.Column="0" PlaceholderText="Tag (z. B. Idee)" CornerRadius="10" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+              <Button x:Name="PinButton" Style="{StaticResource NoxPillButtonStyle}" Click="OnPinClick" Content="Anheften" Padding="12,6" />
+              <Button Style="{StaticResource NoxPrimaryButtonStyle}" Click="OnSaveClick" Content="Speichern" Padding="14,6" />
+              <Button Style="{StaticResource NoxSafetyExitButtonStyle}" Click="OnDeleteClick" Content="Löschen" Padding="12,6" />
+            </StackPanel>
+          </Grid>
+          <TextBox
+            x:Name="BodyBox"
+            Grid.Row="2"
+            AcceptsReturn="True"
+            TextWrapping="Wrap"
+            PlaceholderText="Schreibe hier deine Notiz …"
+            VerticalAlignment="Stretch"
+            CornerRadius="12"
+            Padding="14" />
+          <TextBlock x:Name="StatusText" Grid.Row="3" FontSize="11" Foreground="{StaticResource NoxIceBlueBrush}" />
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

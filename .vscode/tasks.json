@@ -1,0 +1,46 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Nox: Build (Debug)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "Nox.sln", "-c", "Debug"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Nox: Build (Release)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "Nox.sln", "-c", "Release"],
+      "group": "build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Nox: Test",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["test", "Nox.sln", "-c", "Debug", "--no-build"],
+      "group": { "kind": "test", "isDefault": true }
+    },
+    {
+      "label": "Nox: Run Desktop",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File scripts/run.ps1",
+      "problemMatcher": []
+    },
+    {
+      "label": "Nox: Recovery Status",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File scripts/run.ps1 -RecoveryStatus",
+      "problemMatcher": []
+    },
+    {
+      "label": "Nox: Safety Check",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File scripts/verify-safety.ps1",
+      "problemMatcher": []
+    }
+  ]
+}

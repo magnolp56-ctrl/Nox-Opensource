@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>Nox.Desktop</RootNamespace>
+    <AssemblyName>Nox</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\nox-icon.ico</ApplicationIcon>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <EnableMsixTooling>false</EnableMsixTooling>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <Description>Native Windows 11 Desktop-Umgebung für Nox (WinUI 3, unpackaged).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\nox-icon.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\nox-logo-256.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\wallpapers\*.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\skills\**\*">
+      <Link>skills\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Nox.Contracts\Nox.Contracts.csproj" />
+    <ProjectReference Include="..\Nox.Connect\Nox.Connect.csproj" />
+    <ProjectReference Include="..\Nox.Core\Nox.Core.csproj" />
+    <ProjectReference Include="..\Nox.Security\Nox.Security.csproj" />
+    <ProjectReference Include="..\Nox.Memory\Nox.Memory.csproj" />
+    <ProjectReference Include="..\Nox.ApiHub\Nox.ApiHub.csproj" />
+    <ProjectReference Include="..\Nox.Intelligence\Nox.Intelligence.csproj" />
+    <ProjectReference Include="..\Nox.McpServer\Nox.McpServer.csproj" />
+    <ProjectReference Include="..\Nox.Browser\Nox.Browser.csproj" />
+    <ProjectReference Include="..\Nox.Gaming\Nox.Gaming.csproj" />
+    <ProjectReference Include="..\Nox.SDK\Nox.SDK.csproj" />
+    <ProjectReference Include="..\Nox.Platform.Windows\Nox.Platform.Windows.csproj" />
+    <ProjectReference Include="..\Nox.Design\Nox.Design.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+</Project>

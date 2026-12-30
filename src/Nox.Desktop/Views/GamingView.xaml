@@ -1,0 +1,93 @@
+<UserControl
+  x:Class="Nox.Desktop.Views.GamingView"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4,0,4,12">
+    <StackPanel Spacing="16" MaxWidth="1360" HorizontalAlignment="Stretch">
+
+      <!-- Header & Gaming-Modus Steuerung -->
+      <Border Style="{StaticResource NoxAccentCardStyle}">
+        <Grid ColumnSpacing="20">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0" Spacing="6">
+            <TextBlock Text="Nox Gaming Engine" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource NoxTextPrimaryBrush}" />
+            <TextBlock x:Name="GamingStatusText" Text="Keine aktive Spielsitzung erkannt. Überwachung bereit (Roblox &amp; konfigurierte Profile)." FontSize="13" Foreground="{StaticResource NoxTextSecondaryBrush}" TextWrapping="Wrap" />
+            <TextBlock Text="Sicher &amp; reversibel: Keine DLL-Injection, keine Anti-Cheat-Manipulation, keine erfundenen FPS-Werte, keine deaktivierten Sicherheitsdienste." FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="8">
+            <Button x:Name="ToggleGamingModeBtn" Style="{StaticResource NoxPrimaryButtonStyle}" Click="OnToggleGamingModeClick" Content="Gaming-Modus aktivieren" />
+            <Button Style="{StaticResource NoxPillButtonStyle}" Click="OnScanNowClick" Content="Jetzt nach Spielen suchen" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Live- & Vorher/Nachher-Telemetrie -->
+      <Grid ColumnSpacing="14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Style="{StaticResource NoxGlassCardStyle}">
+          <StackPanel Spacing="4">
+            <TextBlock Text="CPU (Live)" Style="{StaticResource NoxLabelStyle}" />
+            <TextBlock x:Name="GamingCpuText" Text="-- %" Style="{StaticResource NoxMetricValueStyle}" />
+            <TextBlock x:Name="GamingCpuBaseText" Text="Baseline: —" FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Style="{StaticResource NoxGlassCardStyle}">
+          <StackPanel Spacing="4">
+            <TextBlock Text="RAM (Live)" Style="{StaticResource NoxLabelStyle}" />
+            <TextBlock x:Name="GamingRamText" Text="-- %" Style="{StaticResource NoxMetricValueStyle}" />
+            <TextBlock x:Name="GamingRamBaseText" Text="Baseline: —" FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Style="{StaticResource NoxGlassCardStyle}">
+          <StackPanel Spacing="4">
+            <TextBlock Text="GPU 3D (Windows Counter)" Style="{StaticResource NoxLabelStyle}" />
+            <TextBlock x:Name="GamingGpuText" Text="Nicht ermittelt" Style="{StaticResource NoxMetricValueStyle}" />
+            <TextBlock x:Name="GamingGpuNoteText" Text="Echte Messung sofern verfügbar" FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- Spielebibliothek & Profil hinzufügen -->
+      <Grid ColumnSpacing="14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="1.3*" />
+          <ColumnDefinition Width="1.0*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Style="{StaticResource NoxGlassCardStyle}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Spielebibliothek &amp; Erkennungsprofile" Style="{StaticResource NoxSectionTitleStyle}" />
+            <StackPanel x:Name="ProfilesListPanel" Spacing="8" />
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Style="{StaticResource NoxGlassCardStyle}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Eigenes Spielprofil hinzufügen" Style="{StaticResource NoxSectionTitleStyle}" />
+            <TextBox x:Name="NewGameNameBox" PlaceholderText="Spielname (z. B. Elden Ring)" CornerRadius="10" />
+            <TextBox x:Name="NewGameProcessBox" PlaceholderText="Prozessname ohne Pfad (z. B. eldenring)" CornerRadius="10" />
+            <CheckBox x:Name="NewGameAutoCheck" Content="Gaming-Modus automatisch aktivieren" Foreground="{StaticResource NoxTextSecondaryBrush}" />
+            <Button Style="{StaticResource NoxPrimaryButtonStyle}" Click="OnAddProfileClick" Content="Profil speichern" HorizontalAlignment="Left" />
+            <TextBlock Text="Hinweis: Steam-/Epic-Spiele kannst du über ihren Prozessnamen hinzufügen (Task-Manager → Details)." FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- Laufende Top-Prozesse -->
+      <Border Style="{StaticResource NoxGlassCardStyle}">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Laufende Top-Prozesse (nach RAM — nur lesen)" Style="{StaticResource NoxSectionTitleStyle}" />
+          <StackPanel x:Name="TopProcessesPanel" Spacing="4" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,211 @@
+<UserControl
+  x:Class="Nox.Desktop.Views.MemoryView"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Grid RowSpacing="12" MaxWidth="1440" HorizontalAlignment="Stretch">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Kopfleiste & Bereichs-Tabs -->
+    <Border Grid.Row="0" Style="{StaticResource NoxGlassCardStyle}" Padding="14,10">
+      <Grid ColumnSpacing="12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <TextBlock Text="Nox Gedächtnis &amp; Assistenz" FontSize="19" FontWeight="SemiBold" Foreground="{StaticResource NoxTextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+          <Button x:Name="TabMemoriesBtn" Style="{StaticResource NoxPrimaryButtonStyle}" Padding="12,5" FontSize="12" Click="OnTabClick" Tag="memories" Content="Gedächtnis" />
+          <Button x:Name="TabTasksBtn" Style="{StaticResource NoxPillButtonStyle}" Padding="12,5" FontSize="12" Click="OnTabClick" Tag="tasks" Content="Aufgaben &amp; Erinnerungen" />
+          <Button x:Name="TabProjectsBtn" Style="{StaticResource NoxPillButtonStyle}" Padding="12,5" FontSize="12" Click="OnTabClick" Tag="projects" Content="Projekte" />
+          <Button x:Name="TabAuditBtn" Style="{StaticResource NoxPillButtonStyle}" Padding="12,5" FontSize="12" Click="OnTabClick" Tag="audit" Content="Audit-Log (L0–L5)" />
+        </StackPanel>
+        <ToggleSwitch x:Name="MemoryEnabledToggle" Grid.Column="1" OnContent="Gedächtnis an" OffContent="Aus" Toggled="OnMemoryToggleChanged" />
+      </Grid>
+    </Border>
+
+    <!-- TAB 1: Gedächtnisverwaltung -->
+    <Border x:Name="MemoriesPane" Grid.Row="1" Style="{StaticResource NoxGlassCardStyle}">
+      <Grid RowSpacing="10">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" ColumnSpacing="10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="SQLite lokal · Keine Cloud-Synchronisierung · Schutz gegen Secrets &amp; Memory Poisoning · Optionale DPAPI-Verschlüsselung" FontSize="11.5" Foreground="{StaticResource NoxTextMutedBrush}" VerticalAlignment="Center" TextWrapping="Wrap" />
+          <ToggleSwitch x:Name="AutoSaveToggle" Grid.Column="1" OnContent="Auto-Save" OffContent="Manuell" Toggled="OnAutoSaveToggleChanged" />
+          <ToggleSwitch x:Name="TempDefaultToggle" Grid.Column="2" OnContent="Temp-Standard" OffContent="Persist." Toggled="OnTempDefaultToggleChanged" />
+        </Grid>
+
+        <StackPanel Grid.Row="1" Spacing="8">
+          <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="140" />
+              <ColumnDefinition Width="120" />
+              <ColumnDefinition Width="140" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ComboBox x:Name="CategoryCombo" Grid.Column="0" HorizontalAlignment="Stretch">
+              <ComboBoxItem Content="Preference" Tag="Preference" IsSelected="True" />
+              <ComboBoxItem Content="Project" Tag="Project" />
+              <ComboBoxItem Content="Task" Tag="Task" />
+              <ComboBoxItem Content="Reminder" Tag="Reminder" />
+              <ComboBoxItem Content="Knowledge" Tag="Knowledge" />
+              <ComboBoxItem Content="Note" Tag="Note" />
+              <ComboBoxItem Content="Working" Tag="Working" />
+              <ComboBoxItem Content="Conversation" Tag="Conversation" />
+              <ComboBoxItem Content="Device" Tag="Device" />
+              <ComboBoxItem Content="Procedural" Tag="Procedural" />
+            </ComboBox>
+            <ComboBox x:Name="SensitivityCombo" Grid.Column="1" HorizontalAlignment="Stretch">
+              <ComboBoxItem Content="Normal" Tag="Normal" IsSelected="True" />
+              <ComboBoxItem Content="Persönlich" Tag="Personal" />
+              <ComboBoxItem Content="Sensibel" Tag="Sensitive" />
+            </ComboBox>
+            <ComboBox x:Name="MemoryProjectCombo" Grid.Column="2" HorizontalAlignment="Stretch" PlaceholderText="Projekt (global)" />
+            <TextBox x:Name="TitleBox" Grid.Column="3" PlaceholderText="Titel des Eintrags" CornerRadius="10" />
+          </Grid>
+          <TextBox x:Name="ContentBox" PlaceholderText="Inhalt (keine Passwörter, API-Schlüssel oder Tokens!)" CornerRadius="10" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="SaveMemoryBtn" Style="{StaticResource NoxPrimaryButtonStyle}" Click="OnAddOrUpdateMemoryClick" Content="Speichern" Padding="14,6" />
+            <Button x:Name="CancelEditMemoryBtn" Style="{StaticResource NoxPillButtonStyle}" Click="OnCancelEditMemoryClick" Content="Abbrechen" Padding="10,6" Visibility="Collapsed" />
+            <Button Style="{StaticResource NoxPillButtonStyle}" Click="OnExportMemoryClick" Content="JSON exportieren" Padding="12,6" />
+            <Button Style="{StaticResource NoxPillButtonStyle}" Click="OnClearMemoriesClick" Content="Alle löschen" Padding="12,6" />
+          </StackPanel>
+        </StackPanel>
+
+        <TextBlock x:Name="MemoryNoticeText" Grid.Row="2" FontSize="11" Foreground="{StaticResource NoxIceBlueBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
+
+        <TextBox Grid.Row="3" x:Name="FilterBox" PlaceholderText="Gedächtnis nach Titel, Inhalt, Quelle oder Projekt durchsuchen …" CornerRadius="10" TextChanged="OnFilterChanged" />
+
+        <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="MemoryListPanel" Spacing="8" Padding="0,0,6,8" />
+        </ScrollViewer>
+      </Grid>
+    </Border>
+
+    <!-- TAB 2: Aufgaben & Erinnerungen -->
+    <Border x:Name="TasksPane" Grid.Row="1" Style="{StaticResource NoxGlassCardStyle}" Visibility="Collapsed">
+      <Grid RowSpacing="10">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" x:Name="TaskRuntimeNoteText" FontSize="11.5" Foreground="{StaticResource NoxTextMutedBrush}" TextWrapping="Wrap" />
+
+        <StackPanel Grid.Row="1" Spacing="8">
+          <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="120" />
+              <ColumnDefinition Width="130" />
+              <ColumnDefinition Width="150" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="TaskTitleBox" Grid.Column="0" PlaceholderText="Aufgabe oder Erinnerung (z. B. ‚Projekt-Backup prüfen‘)" CornerRadius="10" />
+            <ComboBox x:Name="TaskPriorityCombo" Grid.Column="1" HorizontalAlignment="Stretch">
+              <ComboBoxItem Content="Niedrig" Tag="Low" />
+              <ComboBoxItem Content="Normal" Tag="Normal" IsSelected="True" />
+              <ComboBoxItem Content="Hoch" Tag="High" />
+            </ComboBox>
+            <ComboBox x:Name="TaskRecurrenceCombo" Grid.Column="2" HorizontalAlignment="Stretch">
+              <ComboBoxItem Content="Einmalig" Tag="None" IsSelected="True" />
+              <ComboBoxItem Content="Täglich" Tag="Daily" />
+              <ComboBoxItem Content="Wöchentlich" Tag="Weekly" />
+              <ComboBoxItem Content="Monatlich" Tag="Monthly" />
+            </ComboBox>
+            <TextBox x:Name="TaskDueBox" Grid.Column="3" PlaceholderText="z. B. +60 (Min.)" CornerRadius="10" />
+          </Grid>
+          <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="TaskNotesBox" Grid.Column="0" PlaceholderText="Optionale Notiz …" CornerRadius="10" />
+            <CheckBox x:Name="TaskIsReminderCheck" Grid.Column="1" Content="Als Erinnerung" IsChecked="True" VerticalAlignment="Center" />
+            <Button Grid.Column="2" Style="{StaticResource NoxPrimaryButtonStyle}" Click="OnAddTaskClick" Content="Hinzufügen" Padding="14,6" />
+          </Grid>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="TasksListPanel" Spacing="8" Padding="0,0,6,8" />
+        </ScrollViewer>
+      </Grid>
+    </Border>
+
+    <!-- TAB 3: Projekte (strikt getrennter Projektkontext) -->
+    <Border x:Name="ProjectsPane" Grid.Row="1" Style="{StaticResource NoxGlassCardStyle}" Visibility="Collapsed">
+      <Grid RowSpacing="10">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" x:Name="ActiveProjectBannerText" FontSize="12" Foreground="{StaticResource NoxIceBlueBrush}" Text="Aktives Projekt: Global (kein Projektfilter)" />
+
+        <StackPanel Grid.Row="1" Spacing="8">
+          <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="220" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="180" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="ProjNameBox" Grid.Column="0" PlaceholderText="Projektname (z. B. Nox / Roblox)" CornerRadius="10" />
+            <TextBox x:Name="ProjDescBox" Grid.Column="1" PlaceholderText="Kurzbeschreibung" CornerRadius="10" />
+            <TextBox x:Name="ProjPhaseBox" Grid.Column="2" PlaceholderText="Phase (z. B. V6.1)" CornerRadius="10" />
+          </Grid>
+          <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="ProjFolderBox" Grid.Column="0" PlaceholderText="Autorisierter Ordner (optional, niemals automatischer Gesamt-Scan)" CornerRadius="10" />
+            <Button Grid.Column="1" Style="{StaticResource NoxPrimaryButtonStyle}" Click="OnAddProjectClick" Content="Projekt speichern" Padding="14,6" />
+            <Button Grid.Column="2" Style="{StaticResource NoxPillButtonStyle}" Click="OnClearActiveProjectClick" Content="Global setzen" Padding="12,6" />
+          </Grid>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="ProjectsListPanel" Spacing="8" Padding="0,0,6,8" />
+        </ScrollViewer>
+      </Grid>
+    </Border>
+
+    <!-- TAB 4: Sicherheits-Audit-Protokoll -->
+    <Border x:Name="AuditPane" Grid.Row="1" Style="{StaticResource NoxGlassCardStyle}" Visibility="Collapsed">
+      <Grid RowSpacing="10">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+          <StackPanel>
+            <TextBlock Text="Berechtigungs-Audit-Log" Style="{StaticResource NoxSectionTitleStyle}" />
+            <TextBlock Text="Alle Level-0–5-Prüfungen durch den Permission Broker (Level5Restricted wird niemals umgangen)" FontSize="11" Foreground="{StaticResource NoxTextMutedBrush}" />
+          </StackPanel>
+          <Button HorizontalAlignment="Right" Style="{StaticResource NoxPillButtonStyle}" Padding="10,5" Click="OnRefreshAuditClick" Content="Aktualisieren" />
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="AuditListPanel" Spacing="6" Padding="0,0,6,8" />
+        </ScrollViewer>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>
