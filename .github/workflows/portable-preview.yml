@@ -58,7 +58,7 @@ jobs:
           }
           Write-Host 'Archive structure and checksum verified. Interactive Windows launch is a separate manual release gate.'
       - name: Upload review artifact (no public release)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nox-portable-windows-preview
           path: |
