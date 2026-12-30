@@ -1,32 +1,36 @@
-# RECOVERY.md — Sichere Rückkehr zu Windows & Wiederherstellung
+# Recovery & Safe Return to Windows
 
-Windows bleibt jederzeit vollständig funktionsfähig. Nox verändert weder Kernel, Bootloader, Microsoft Defender, Windows Update noch `explorer.exe`. Autostart ist standardmäßig **deaktiviert**.
+Windows remains fully operational at all times. Nox never modifies the kernel, bootloader, Microsoft Defender, Windows Update, or `explorer.exe`. Autostart is **disabled** by default.
 
-## 5 unabhängige Rückkehrwege zu Windows
-1. **Sichtbarer Button** `Zurück zu Windows` oben rechts in der Nox System Bar.
-2. **Globale Notfall-Tastenkombinationen:**
-   - Primär: **`Strg + Alt + Umschalt + X`**
-   - Alternativ (neu in V5.2): **`Strg + Alt + Umschalt + F12`**
-3. **System-Tray-Menü** neben der Windows-Uhr (Rechtsklick → `Zurück zu Windows` / `Nox vollständig beenden` / `Recovery-Werkzeug starten`).
-4. **Normales Windows-Beenden:** `Alt+F4`, `Strg+Umschalt+Esc` (Windows Task-Manager) oder `Strg+Alt+Entf`.
-5. **Unabhängiges Recovery-Werkzeug (ohne WinUI 3):**
+## 5 Independent Ways Back to Windows
+
+1. **Top-right button:** **Return to Windows** in the Nox System Bar.
+2. **Global emergency shortcuts:**
+   - Primary: **`Ctrl + Alt + Shift + X`**
+   - Alternative: **`Ctrl + Alt + Shift + F12`**
+3. **System tray menu:** Right-click the tray icon → *Return to Windows*, *Exit Nox*, or *Launch Recovery Tool*.
+4. **Standard Windows exit:** `Alt+F4`, `Ctrl+Shift+Esc` (Task Manager), or `Ctrl+Alt+Del`.
+5. **Standalone recovery tool (no WinUI 3 dependency):**
    ```powershell
-   & "<repo>\src\Nox.Recovery\bin\Release\net10.0-windows10.0.22621.0\Nox.Recovery.exe" --status
+   .\src\Nox.Recovery\bin\Release\net10.0-windows10.0.22621.0\Nox.Recovery.exe --status
    ```
+   Supported flags: `--status`, `--terminate`, `--disable-autostart`, `--reset-ui`, `--restore-desktop`, `--open-logs`.
 
-## Notfall-Stopp in V7.0
+## Emergency Stop (Agents, MCP & Connect)
 
-„Alle stoppen“ in Agents und „Emergency Stop“ im MCP Studio stoppen den Agenten-Supervisor, sperren das Gateway und trennen die vom Desktop verwalteten Verbindungen. Die Selbstanalyse erhält das Abbruchsignal. Nach dem Zurücksetzen ist eine neue Verbindung erforderlich. Unabhängig gestartete Prozesse bleiben außerhalb dieses Stopps.
+Clicking **Stop All** (Agents) or **Emergency Stop** (MCP Studio) halts the agent supervisor, locks the MCP gateway, stops any active `Nox.Connect` listener, drops managed MCP client sessions, and cancels running self-analysis. Independently launched external processes remain outside this scope.
 
-Mit `--status` lässt sich der Zustand ohne Änderungen prüfen. Die automatische Wiederherstellung von Datenbanken und ein vollständiger Update-Rollback stehen noch aus.
+Automatic database recovery and full update rollback are not yet implemented.
 
-## Konfigurations-Wiederherstellung
-- `settings.json` wird atomar über `.tmp` gespeichert und legt automatisch `settings.json.bak` an.
-- Bei beschädigter Datei stellt `NoxSettingsStore` automatisch aus `.bak` oder den sicheren Standardwerten wieder her.
-- Über `Nox Settings → Wiederherstellung` lassen sich alle Einstellungen auf Standard zurücksetzen.
-- Datenpfade: `%LocalAppData%\Nox\config\`, `%LocalAppData%\Nox\data\`, `%LocalAppData%\Nox\logs\`.
+## Settings Recovery
 
-## Sicherheitsprüfung ausführen
+- `settings.json` is written atomically via `.tmp` with an automatic `settings.json.bak` copy.
+- If `settings.json` is corrupted, `NoxSettingsStore` restores from `.bak` or falls back to safe defaults.
+- All settings can be reset under *Settings → Recovery*.
+- Local data directories: `%LocalAppData%\Nox\config\`, `data\`, and `logs\`.
+
+## Run Safety Scan
+
 ```powershell
-& "<repo>\scripts\verify-safety.ps1"
+.\scripts\verify-safety.ps1
 ```

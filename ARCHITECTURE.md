@@ -1,12 +1,13 @@
-# ARCHITECTURE.md — Nox Systemarchitektur
+# System Architecture
 
-## Architekturprinzipien
-- **Modulare Monolith-Basis** mit klaren Projektgrenzen statt verfrühter Microservices.
-- **Plattformtrennung:** Alle Fach-, Sicherheits-, Speicher- und KI-Bibliotheken zielen auf reines `net10.0` ab und sind frei von Windows-UI-Abhängigkeiten (Wiederverwendbarkeit für SDK, CLI, Tests und spätere Mobile-/Watch-Schnittstellen).
-- **Least Privilege & Defense in Depth:** Deterministischer `PermissionBroker` (Level 0–4), `PathGuard`, `InputValidator`, `SecretRedactor`, `PromptInjectionGuard`.
-- **Unabhängige Wiederherstellung:** `Nox.Recovery.exe` hat **keine** Abhängigkeit zu WinUI 3 oder Windows App SDK.
+## Principles
 
-## Abhängigkeitsgraph
+- **Modular monolith** with clear project boundaries instead of premature microservices.
+- **Platform separation:** Domain, security, storage, networking, and AI libraries target pure `net10.0` with no WinUI dependency so they remain reusable across CLI tools, tests, SDK consumers, and future clients.
+- **Least privilege & defense in depth:** Deterministic `PermissionBroker` (Levels 0–5, with Level 5 permanently blocked), `PathGuard`, `SafeCodeExecutionGuard`, `InputValidator`, `SecretRedactor`, and `PromptInjectionGuard`.
+- **Independent recovery:** `Nox.Recovery.exe` has **no** dependency on WinUI 3 or Windows App SDK.
+
+## Dependency Graph
 
 ```mermaid
 flowchart TD
@@ -17,8 +18,8 @@ flowchart TD
   Desktop --> Security["Nox.Security"]
   Desktop --> Core["Nox.Core"]
   Desktop --> Contracts["Nox.Contracts"]
-
   Desktop --> Connect["Nox.Connect"]
+
   Connect --> Security
   Connect --> Contracts
   Desktop -. StdIO .-> MCP["Nox.McpServer"]
@@ -44,31 +45,35 @@ flowchart TD
   Core --> Contracts
   Security --> Contracts
 
-  Recovery["Nox.Recovery (Standalone, kein WinUI)"] --> Platform
+  Recovery["Nox.Recovery (Standalone, no WinUI)"] --> Platform
   Recovery --> Core
 ```
 
-## Schlüsselschnittstellen (`Nox.Contracts`)
-- **Sicherheit:** `IPermissionBroker`, `IAuditSink`, `ICredentialStore`, `ISecretProtector`
-- **KI / API Hub:** `IAiProviderAdapter`, `INoxTool`, `AiProviderConfig`, `ChatRequest`, `ChatChunk`, `ProviderValidationResult`
-- **Plattform:** `IHardwareMonitor`, `IAppCatalogService`, `IAudioControlService`, `INetworkStatusService`, `IProcessLauncher`, `IAutostartService`
-- **Gedächtnis:** `IMemoryStore`
-- **SDK / Einstellungen:** `NoxAppManifest`, `NoxDesignTokenPalette`, `NoxSettingsModel`
+## Key Interfaces (`Nox.Contracts`)
 
-## Lokaler Gerätekanal
+- **Security:** `IPermissionBroker`, `IAuditSink`, `ICredentialStore`, `ISecretProtector`
+- **AI / API Hub:** `IAiProviderAdapter`, `INoxTool`, `AiProviderConfig`, `ChatRequest`, `ChatChunk`, `ProviderValidationResult`
+- **Platform:** `IHardwareMonitor`, `IAppCatalogService`, `IAudioControlService`, `INetworkStatusService`, `IProcessLauncher`, `IAutostartService`
+- **Device Channel:** `INoxDeviceSyncChannel`
+- **Memory:** `IMemoryStore`
+- **SDK / Settings:** `NoxAppManifest`, `NoxDesignTokenPalette`, `NoxSettingsModel`
 
-Der Desktop verbindet `INoxDeviceSyncChannel` mit dem Berechtigungsdienst und der Windows-Implementierung für CNG und DPAPI. Die WinUI-Ansicht startet und beendet die Sitzung. `Nox.Connect` verarbeitet Einladungen und verschlüsselte Verbindungen ohne Abhängigkeit von WinUI, KI oder MCP. Der [Ablauf](docs/NOX_CONNECT.md) beschreibt die Grenzen und den Speicherort der Geräteliste.
+## Local Device Channel (`Nox.Connect`)
 
-## Lokale Datenpfade (benutzerbezogen)
-- Stammverzeichnis: `%LocalAppData%\Nox`
-  - `config\settings.json` (+ `.bak` Sicherung)
-  - `data\nox-memory.db` (SQLite, WAL-Modus)
-  - `logs\nox-YYYYMMDD.jsonl` (automatisch secret-bereinigt, 2 MB Rotation)
-  - `backups\` (JSON-Exporte & Einstellungs-Backups)
-- API-Schlüssel: Ausschließlich **Windows Credential Manager** unter `Nox/AI/<provider-id>`.
+`Nox.Desktop` connects `INoxDeviceSyncChannel` to `PermissionBroker` and Windows CNG/DPAPI identity storage. The UI explicitly starts and stops listening; `Nox.Connect` handles invitations and mutually authenticated TLS 1.2/1.3 without depending on WinUI, AI, or MCP. See [docs/NOX_CONNECT.md](docs/NOX_CONNECT.md) for protocol limits and storage details.
 
-## V7.0 und Erweiterungspunkte
+## Local User Data Paths
 
-- Der Desktop und der lokale MCP-Prozess verwenden denselben Katalog aus `NoxMcpRouter`. Der Prozess verwaltet seine Sitzung und seine Prüfungen selbst. Details liefert die [MCP-Dokumentation](docs/MCP_ARCHITECTURE.md).
-- `NoxControlPlane` koordiniert Supervisor und Gateway. `NoxAppHost` trennt beim Stopp die von ihm verwalteten Verbindungen. Die [Selbstanalyse](docs/EVOLUTION_ARCHITECTURE.md) nutzt das Abbruchsignal des Supervisors.
-- `Nox.Browser` verwaltet Browsersitzungen. `Nox.Gaming` beobachtet Prozesse. `Nox.SDK` wird von `Nox.Apps.Notes` verwendet. Der [SDK-Leitfaden](docs/SDK.md) beschreibt die Grenzen.
+- Root: `%LocalAppData%\Nox`
+  - `config\settings.json` (+ `.bak` atomic backup)
+  - `data\nox-memory.db` (SQLite, WAL mode)
+  - `data\devices.v1.bin` (DPAPI-protected paired device registry)
+  - `logs\nox-YYYYMMDD.jsonl` (secret-redacted, 2 MB rotation)
+  - `backups\` (JSON exports & settings backups)
+- API keys: Stored exclusively in **Windows Credential Manager** under `Nox/AI/<provider-id>`.
+
+## MCP, Control Plane & Extensions
+
+- `Nox.Desktop` and `Nox.McpServer` share the read-only catalog defined in `NoxMcpRouter`; the MCP server process manages its own session handshake and validation. See [docs/MCP_ARCHITECTURE.md](docs/MCP_ARCHITECTURE.md).
+- `NoxControlPlane` coordinates the agent supervisor and MCP gateway. Emergency stop terminates managed connections and cancels read-only self-analysis ([docs/EVOLUTION_ARCHITECTURE.md](docs/EVOLUTION_ARCHITECTURE.md)).
+- `Nox.Browser` manages browser session logic and policies, `Nox.Gaming` monitors processes, and `Nox.SDK` powers the standalone `Nox.Apps.Notes` app ([docs/SDK.md](docs/SDK.md)).

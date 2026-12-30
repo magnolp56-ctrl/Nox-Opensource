@@ -1,47 +1,55 @@
-# SECURITY.md — Sicherheitsmodell von Nox
+# Security Model
 
-## Verbindliche Systemgrenzen
-- Keine Kernel-Manipulation, kein Bootloader-Eingriff, keine Deaktivierung von Microsoft Defender, Windows Update oder UAC.
+## System Boundaries
+
+- No kernel modifications, no bootloader changes, and no disabling of Microsoft Defender, Windows Update, or UAC.
 - `app.manifest`: `<requestedExecutionLevel level="asInvoker" uiAccess="false" />`.
-- `explorer.exe` bleibt unverändert die Windows-Standard-Shell.
-- Autostart (`HKCU\...\Run\Nox`) ist standardmäßig **nicht** gesetzt.
+- `explorer.exe` remains the default Windows shell.
+- Autostart (`HKCU\...\Run\Nox`) is **disabled** by default.
 
-## Berechtigungsstufen (`PermissionLevel`)
-- **Level 0 (`Level0ReadInfo`):** Informationen lesen (Uhrzeit, Telemetrie, App-Liste, Gedächtnis lesen).
-- **Level 1 (`Level1SafeLocal`):** Ungefährliche lokale Aktionen.
-- **Level 2 (`Level2AuthorizedFileOrApp`):** Autorisierte Datei- und Anwendungsaktionen (z. B. Programmstart via KI).
-- **Level 3 (`Level3ConfirmableSystemChange`):** Bestätigungspflichtige Systemänderungen — ohne `userConfirmed = true` immer blockiert.
-- **Level 4 (`Level4CriticalAdmin`):** Kritische/administrative Aktionen — immer ausdrückliche Freigabe erforderlich.
+## Permission Levels (`PermissionLevel`)
 
-- **Level 5 (`Level5Restricted`)** bleibt auch bei einer Bestätigung gesperrt.
+- **Level 0 (`Level0ReadInfo`):** Read-only information (time, telemetry, app catalog, reading memory).
+- **Level 1 (`Level1SafeLocal`):** Low-risk local actions.
+- **Level 2 (`Level2AuthorizedFileOrApp`):** Authorized file and application actions (e.g., launching an app via AI).
+- **Level 3 (`Level3ConfirmableSystemChange`):** System changes requiring confirmation — always blocked unless `userConfirmed = true`.
+- **Level 4 (`Level4CriticalAdmin`):** Critical or administrative actions — explicit user approval required every time.
+- **Level 5 (`Level5Restricted`):** Permanently blocked, even when confirmed.
 
-Nicht vertrauenswürdige Quellen (`IsUntrustedOrigin = true`, z. B. spätere Webseiten im Browser) werden im `PermissionBroker` deterministisch für **alle Aktionen ab Level 2** blockiert — selbst bei gesetzter Bestätigung.
+Untrusted origins (`IsUntrustedOrigin = true`, such as web page content) are deterministically blocked by `PermissionBroker` for **all actions at Level 2 and above**, even with confirmation.
 
-## Schutzmechanismen
-- **`SecretRedactor`:** Filtert API-Schlüssel (`sk-...`, `sk-ant-...`, `AIza...`, `ghp_...`/`github_pat_...`, `AKIA...`, `xox[baprs]-...`), `Bearer`-Tokens, Header-Secrets und PEM-Private-Key-Blöcke aus Logs, Audit-Einträgen und Chat-Nachrichten.
-- **`WindowsCredentialStore`:** OS-nativer Schlüsselspeicher (DPAPI pro Benutzer).
-- **`WindowsDpapiProtector`:** Optionale lokale Verschlüsselung sensibler Gedächtniseinträge in SQLite.
-- **`InputValidator`:** Erzwingt HTTPS für externe KI-Endpunkte; HTTP nur für `localhost`/`127.0.0.1`/`::1`. Blockiert UserInfo-URLs (`https://user:pass@...` und schemalose `user:pass@...`) und validiert `ms-settings:`-URIs (inkl. Schutz vor `;`, `|`, `&`, Zeilenumbrüchen).
-- **`PathGuard` & `SafeCodeExecutionGuard`:** Verhindern Path Traversal (`..`), Null-Bytes, Ausbruch aus erlaubten Stammverzeichnissen, Symlink-/Junction-/Reparse-Point-Umgehung (über alle Pfadsegmente) und reservierte Windows-Gerätenamen (`CON`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`).
-- **Tastenkürzel & Win-Key-Hinweis:** Globale Kurzbefehle nutzen `RegisterHotKey` (ohne Hook). Nur die optionale Funktion „Windows-Taste → Startmenü“ installiert separat einen foreground-begrenzten `WH_KEYBOARD_LL`-Hook (`WindowsWinKeyInterceptor.cs`), der ausschließlich solo `Win`-Taps erkennt und niemals Zeichen speichert oder weiterleitet.
-- **`PromptInjectionGuard`:** Erkennt typische Override-/Escalate-Muster in Benutzereingaben und kapselt externe Inhalte mit `<untrusted_data>`.
-- Der Desktop protokolliert Entscheidungen des Permission Brokers im SQLite-Audit. Der separate MCP-Prozess verwendet einen begrenzten Arbeitsspeicher für Audit und Inspector. Hinweis: Das schreibgeschützte MCP-Werkzeug `nox.system.get_info` gibt lokal über StdIO `Environment.MachineName` zurück.
-- **ZIP- & MCP-Limits:** `NoxFileOperationsService.ExtractZipArchive` prüft Zip-Slip, Unix-Symlink-Einträge, Eintragsanzahl (`10.000`) und Entpackgröße (`512 MiB`). `McpStdioClient` begrenzt Antwortzeilen auf `2 MiB`.
+## Safeguards
 
-## Nox Connect in der V8.0-Vorschau
+- **`SecretRedactor`:** Redacts API keys (`sk-...`, `sk-ant-...`, `AIza...`, `ghp_...`/`github_pat_...`, `AKIA...`, `xox[baprs]-...`), `Bearer` tokens, header secrets, and PEM private key blocks from logs, audit records, and chat messages.
+- **`WindowsCredentialStore`:** OS-native credential storage (per-user DPAPI).
+- **`WindowsDpapiProtector`:** Optional local encryption for sensitive memory entries stored in SQLite.
+- **`InputValidator`:** Enforces HTTPS for external AI endpoints (HTTP allowed only for `localhost`, `127.0.0.1`, and `::1`). Blocks `user:pass@host` UserInfo URLs (both with and without scheme) and validates `ms-settings:` URIs (rejecting `;`, `|`, `&`, spaces, quotes, and line breaks).
+- **`PathGuard` & `SafeCodeExecutionGuard`:** Prevent path traversal (`..`), null bytes, escaping allowed roots, symlink/junction/reparse-point traversal (checked across all path segments), and reserved Windows device names (`CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`).
+- **Hotkeys & Win-key interceptor:** Global shortcuts use `RegisterHotKey` without any hook. Only the optional "Windows key → Start Menu" feature installs a foreground-scoped `WH_KEYBOARD_LL` hook (`WindowsWinKeyInterceptor.cs`) solely to detect solo `Win` taps; it never logs or stores typed characters.
+- **`PromptInjectionGuard`:** Flags common override/escalation phrases and wraps untrusted content in `<untrusted_data>` tags.
+- **Audit & limits:** Desktop `PermissionBroker` decisions are recorded in SQLite. The separate MCP process uses bounded in-memory audit and inspector logs. `NoxFileOperationsService.ExtractZipArchive` enforces Zip-Slip, Unix symlink, entry-count (`10,000`), and extracted-size (`512 MiB`) limits. `McpStdioClient` caps response lines at `2 MiB`.
+- **Local hostname disclosure:** The read-only MCP tool `nox.system.get_info` returns `Environment.MachineName` over local StdIO only.
 
-Der Benutzer aktiviert genau eine private IPv4-Adresse auf TCP-Port `47681`. Beim normalen Start gibt es keinen Empfang. Ein Offline-Wechsel, der Notfall-Stopp und das Schließen des Gerätefensters beenden die Sitzung. Der lokale MCP-Server bleibt davon getrennt.
+## Nox Connect (V8.0 Preview)
 
-Die [Gerätekopplung](docs/NOX_CONNECT.md) setzt eine geprüfte öffentliche Schlüsselkennung und einen getrennten Einmalcode voraus. Die Anzeige fremder Texte braucht eine eigene Freigabe pro Gerät. Ankommende Texte bleiben nicht vertrauenswürdig. Der Dienst verarbeitet keine Dateipfade oder Fernbefehle. Eine private IP-Adresse ist kein Vertrauensnachweis. Verwende nur ein bekanntes Netz, prüfe beide Gerätekennungen und widerrufe unbekannte Einträge.
+Users explicitly bind a single private IPv4 address on TCP port `47681`; listening is off at startup. Switching offline, triggering emergency stop, or closing the Devices window ends the session. The local MCP server remains separate.
 
-## Grenzen von V7.0
+Pairing ([docs/NOX_CONNECT.md](docs/NOX_CONNECT.md)) requires a verified SPKI public-key fingerprint and a separate one-time 8-digit code. Receiving text requires an explicit per-device grant; incoming text stays untrusted, and the service never handles file paths or remote commands. A private IP is not proof of trust — use only trusted networks, verify both fingerprints, and revoke unknown devices.
 
-Der lokale MCP-Server öffnet keinen Netzwerkport. Seine sieben Werkzeuge können keine Programme starten. Der Hub kann auf ausdrückliche Bedienung ein lokales Programm verbinden. Dieser Prozess besitzt die Rechte des Windows-Benutzers. Das Werkzeuglimit im Client isoliert den gestarteten Prozess nicht. Nur bekannte Programme verwenden und keine Zugangsdaten als Argumente übergeben.
+## Local MCP Server & Skill Limits
 
-Lokale Skills werden beim Laden und Aktivieren geprüft. Ausführbarer Code erhält keine automatische Freigabe. Die Erkennung verdächtiger Anweisungen bietet keinen vollständigen Schutz. Der Plugin-Validator prüft Metadaten. Für die Vertrauensprüfung von Herausgebern und die Installation signierter Erweiterungen fehlt noch eine vollständige Umsetzung.
+The local `Nox.McpServer` opens no network port, and its 7 read-only tools cannot start processes. The MCP Hub in the desktop UI can launch a user-configured local command with the current Windows user's permissions; client-side tool limits do not sandbox that external process. Only connect trusted local programs and never pass credentials in arguments.
 
-## Verifikation
-Automatisierte Prüfung jederzeit ausführbar via:
+Local skills are scanned on load and activation; executable code is never auto-approved. Pattern checks are defense-in-depth, not complete isolation. Full publisher trust and signed plugin installation are not yet implemented.
+
+## Verification
+
+Run the automated safety and secret scan anytime:
+
 ```powershell
 .\scripts\verify-safety.ps1
 ```
+
+## Reporting Vulnerabilities
+
+Please do not post secrets, tokens, or exploitable details with personal data in public issues. For responsible disclosure while private security advisories are being enabled, open a minimal issue asking maintainers for a private contact path — or wait until GitHub Private Vulnerability Reporting is enabled on the repository.

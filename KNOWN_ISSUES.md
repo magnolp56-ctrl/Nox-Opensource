@@ -1,23 +1,23 @@
-# KNOWN_ISSUES.md — Bekannte Einschränkungen, Offene Bugs & Behobene Punkte
+# Known Issues & Current Limitations
 
-## Behoben in der Open-Source-Bereinigung (V8.0 Vorschau)
+## Fixed in Open-Source Hardening (`0.8.0-connect-preview`)
 
-- Persönliche Pfade, Benutzername, Hardware-/AV-Hinweise und verschachtelte Privatrepo-Referenzen wurden aus Code, Konfiguration, Doku und Tests entfernt (Details: [docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md)).
-- Live-Konfiguration für `BrandName`, `BrandTagline`, `UserProfile.DisplayName`, `AccentColorHex`, `SecondaryAccentHex`, `CustomBackgroundHex` und `UiFontScale` ist jetzt verdrahtet und in **Einstellungen → Erscheinungsbild** editierbar (inkl. `.webp`-Wallpaper-Picker).
-- Sicherheitsfixes: Reparse-Point-Prüfung über alle Pfadsegmente in `PathGuard` & `SafeCodeExecutionGuard`, reservierte Windows-Gerätenamen in `PathGuard`, `UserInfo`-Bypass in `InputValidator.TryNormalizeBrowserNavigation`, erweiterter `SecretRedactor` (GitHub/AWS/Slack/PEM), Zip-Bomb-/Symlink-Limits in `ExtractZipArchive`, 2-MiB-Zeilenlimit & Escaped-Quotes in `McpStdioClient`, nebenläufiger TLS-Listener (`SemaphoreSlim(4)`) in `NoxConnectChannel`, ehrliche Dokumentation des `WH_KEYBOARD_LL`-Hooks.
-- Laufzeitfixes: echte RAM-Abfrage statt festem Wert in `SettingsView`, `DispatcherQueue` + `IDisposable` in `AgentsView`/`EvolutionView`, `ConcurrentDictionary` für `ActiveMcpClients`, Guarded JSON-Parsing in `OpenAiCompatibleAdapter`, `SqliteCacheMode.Default`, dynamische `CultureInfo` in `HomeView`/`MainWindow`, `ToggleSwitch`-Desync in `DevicesView`, dynamische Git-Bash-Erkennung in `WindowsTerminalSession`.
+- Removed personal paths, machine/AV notes, hardcoded RAM values, and nested private-repository references from source, configuration, docs, and tests (see [docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md)).
+- Wired live configuration for `BrandName`, `BrandTagline`, `UserProfile.DisplayName`, `AccentColorHex`, `SecondaryAccentHex`, `CustomBackgroundHex`, and `UiFontScale` in *Settings → Appearance* (including `.webp` wallpaper picker support).
+- Security fixes: full-segment reparse-point checks in `PathGuard` & `SafeCodeExecutionGuard`, reserved Windows device-name sanitization in `PathGuard`, scheme-less `user:pass@host` UserInfo blocking in `InputValidator.TryNormalizeBrowserNavigation`, expanded `SecretRedactor` (GitHub/AWS/Slack/PEM), ZIP entry/size/symlink limits in `ExtractZipArchive`, `2 MiB` line limit & escaped-quote parsing in `McpStdioClient`, bounded concurrent TLS listener (`SemaphoreSlim(4)`) in `NoxConnectChannel`, and accurate documentation of the foreground-scoped `WH_KEYBOARD_LL` hook.
+- Runtime fixes: live RAM detection in `SettingsView`, `DispatcherQueue` marshaling & `IDisposable` cleanup in `AgentsView` and `EvolutionView`, `ConcurrentDictionary` for `ActiveMcpClients`, guarded JSON parsing in `OpenAiCompatibleAdapter`, `SqliteCacheMode.Default`, dynamic `CultureInfo` in `HomeView` & `MainWindow`, `ToggleSwitch` revert handling in `DevicesView`, and dynamic Git Bash discovery in `WindowsTerminalSession`.
 
-## Nox V8.0 Vorschau — Offene Punkte & Bugs
+## Open Limitations & Bugs (`0.8.0-connect-preview`)
 
-1. **Nox Connect ([docs/NOX_CONNECT.md](docs/NOX_CONNECT.md)):** Setzt eine private IPv4-Adresse voraus; nach einem Adresswechsel kann eine neue Kopplung nötig sein. Bei einer Bestätigungsunterbrechung kann ein Eintrag bereits auf einem der beiden Geräte existieren. Der Textempfang bleibt bei einer frischen Kopplung gesperrt. Physische LAN-Abnahme über zwei echte PCs sowie Android und Wear OS stehen aus.
-2. **Vollständige englische Übersetzung (`en-US`):** Der Sprachschalter wirkt auf Begrüßung, Datumsformate und `NoxLocalization`-Einträge; der Großteil der WinUI-Views enthält noch deutsche Texte.
-3. **Verbleibende hartcodierte Hex-Farben in Einzelviews:** Akzent-, Sekundär- und Hintergrundfarben werden live über `NoxTheme.xaml` aktualisiert; rund 150 neutrale/Alpha-Hex-Werte in `MainWindow.xaml` und Einzelviews sind noch nicht vollständig in `NoxTheme.xaml`-Tokens überführt.
-4. **MCP-Server-Konfiguration nicht persistent:** Im Tab *Agents → MCP Hub* hinzugefügte Server bleiben nur während der laufenden Sitzung im Speicher.
-5. **Evolution-Selbstanalyse:** Drei Vorschläge in `NoxEvolutionEngine.cs` (`evo.code-analysis`, `evo.mcp-remote-auth`, `evo.wakeword-local`) sind allgemeine statische Prüfpunkte unabhängig vom gescannten Repo.
-6. **`Nox.Apps.Notes` Theme-Synchronisation:** Nutzt aktuell fest `NoxVisualMode.Premium` statt der Einstellungen aus der Haupt-App.
-7. **Live-Sprach- & Cloud-LLM-Abnahme:** `Ollama`, `LM Studio`, `OpenAI`, `Anthropic` und `Gemini` sind über Mock-HTTP getestet; eine Live-Abnahme gegen echte Endpoints sowie eine lokale Wake-Word-Engine (`WakeWordEnabled` vorbereitet, aber ohne Engine) stehen aus.
-8. **Code-Signing & Installer:** Es existiert ein Vorschau-ZIP-Skript (`scripts/package-preview.ps1`), aber noch kein authenticode-signiertes MSIX/Setup.
-9. **Compiler-/Analyzer-Warnungen & `async void`:** Es verbleiben empfohlene .NET-Code-Analysis-Hinweise (`CA1001`, `CA1305`, `CA1707`, `CA1822` etc.) sowie zahlreiche `async void` Event-Handler und leere `catch`-Blöcke, die schrittweise bereinigt werden können.
-10. **`.NET SDK 11.0.101` `dotnet sln add` Bug (deutsche Locale):** Beim Hinzufügen eines zweiten Projekts in denselben Lösungsordner einer klassischen `.sln` meldet `dotnet sln add` fälschlich ein Duplikat. Workaround: `Nox.sln` direkt pflegen oder Visual Studio 2026 nutzen.
-11. **Windows App Runtime Bootstrapper:** Gelöst über `<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>` (größeres Ausgabeverzeichnis, dafür stabiler Start ohne externes DDLM-Setup).
-12. **Helligkeit & Bluetooth im Kontrollzentrum:** Öffnen dokumentiert die offiziellen Windows-Einstellungen (`ms-settings:display`, `ms-settings:bluetooth`).
+1. **Nox Connect ([docs/NOX_CONNECT.md](docs/NOX_CONNECT.md)):** Requires a private IPv4 address; IP changes may require re-pairing. An interrupted confirmation can leave one device with a partial entry. Receiving text defaults to blocked on new pairings. Physical two-PC LAN testing as well as Android and Wear OS clients are still pending.
+2. **Incomplete English UI localization (`en-US`):** The language switch updates greetings, date formatting, and `NoxLocalization` keys, but most WinUI views still contain German UI strings.
+3. **Remaining hardcoded neutral hex colors:** Primary accent, secondary accent, and background colors update live through `NoxTheme.xaml`. Roughly 150 neutral/alpha hex colors across `MainWindow.xaml` and individual views have not yet been migrated to theme tokens.
+4. **MCP Hub server list is in-memory only:** External MCP servers added under *Agents → MCP Hub* are not persisted across restarts.
+5. **Evolution self-analysis:** Three proposals in `NoxEvolutionEngine.cs` (`evo.code-analysis`, `evo.mcp-remote-auth`, `evo.wakeword-local`) are static checklists independent of the scanned repository.
+6. **`Nox.Apps.Notes` theme sync:** Uses `NoxVisualMode.Premium` directly instead of reading settings from the main desktop app.
+7. **Live LLM & voice validation:** `Ollama`, `LM Studio`, `OpenAI`, `Anthropic`, and `Gemini` adapters are verified with mock HTTP tests; live endpoint validation and a local wake-word engine (`WakeWordEnabled` is prepared without an engine) remain open.
+8. **Code signing & installer:** `scripts/package-preview.ps1` builds an unsigned portable ZIP; an Authenticode-signed MSIX/installer and in-app updater with rollback are not yet implemented.
+9. **Analyzer warnings & `async void`:** Builds produce `0` errors and `49` recommended `.NET` code-analysis warnings (`CA1001`, `CA1305`, `CA1707`, `CA1822`, etc.). Cleanup of warnings, `async void` handlers, and empty `catch` blocks is ongoing.
+10. **`.NET SDK 11.0.101` `dotnet sln add` locale quirk:** Adding a second project to the same solution folder in a classic `.sln` on a German locale can falsely report a duplicate. Workaround: edit `Nox.sln` directly or use Visual Studio 2026.
+11. **Windows App Runtime bootstrapper:** `Nox.Desktop` and `Nox.Apps.Notes` use `<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>` to avoid DDLM bootstrapper error `0x80670016` (larger output folder, reliable unpackaged startup).
+12. **Display brightness & Bluetooth controls:** Open the official Windows Settings pages (`ms-settings:display`, `ms-settings:bluetooth`).
