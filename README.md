@@ -31,6 +31,8 @@ When a portable preview is available there:
 
 If no package is available, use the [source build instructions](BUILD.md). See the [release checklist](docs/PACKAGING.md).
 
+New to the codebase? [Read the concise project overview](docs/PROJECT_OVERVIEW.md) for a feature map, evidence and entry points.
+
 ## Status & Preview Scope
 
 - **Version:** `0.8.0-connect-preview` (contract `1.10.0`)

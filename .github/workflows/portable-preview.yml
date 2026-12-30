@@ -14,6 +14,8 @@ on:
       - 'Nox.sln'
       - 'global.json'
       - 'docs/NOX_CONNECT.md'
+      - 'README*.md'
+      - 'docs/PROJECT_OVERVIEW.md'
 
 permissions:
   contents: read

@@ -31,6 +31,8 @@ Sobald dort eine portable Vorschau verfügbar ist:
 
 Wenn kein Paket verfügbar ist, gilt die [Build-Anleitung](BUILD.md). Siehe [Release-Checkliste](docs/PACKAGING.md).
 
+[Kompakte Projektübersicht (Englisch)](docs/PROJECT_OVERVIEW.md): Architektur, Quellcode-Einstiegspunkte und Testnachweise.
+
 ## Nox V8.0 · Connect-Vorschau
 
 - **Entwicklungsstand:** `0.8.0-connect-preview`, Vertrag `1.10.0` — Details in [PROJECT_STATE.md](PROJECT_STATE.md) und [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
